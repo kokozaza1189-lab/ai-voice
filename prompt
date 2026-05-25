@@ -1,0 +1,16 @@
+# HyperShorts Development Prompt (prompt.md)
+
+Build a production-ready SaaS platform named HyperShorts.
+
+Requirements:
+- Thai-first AI Video Platform
+- Use OmniVoice only
+- Use Remotion for rendering
+- Use FFmpeg for encoding
+- Support Voice Cloning
+- Support AI Subtitle
+- Support TikTok/Reels/Shorts export
+- Use Next.js frontend
+- Use NestJS backend
+- Multi-tenant SaaS
+- Modern bright AI-native UI

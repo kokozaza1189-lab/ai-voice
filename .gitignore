@@ -1,0 +1,63 @@
+# CodeIgniter 3 system core (download separately)
+system/
+
+# User-uploaded & generated files — do NOT commit binary media
+storage/audio/*
+storage/exports/*
+storage/merged/*
+storage/thumbnails/*
+storage/uploads/*
+storage/videos/*
+storage/voices/*
+storage/voice_samples/*
+storage/subtitles/*
+# Keep the directory structure (with .htaccess)
+!storage/audio/.htaccess
+!storage/exports/.htaccess
+!storage/merged/.htaccess
+!storage/thumbnails/.htaccess
+!storage/uploads/.htaccess
+!storage/videos/.htaccess
+!storage/voices/.htaccess
+!storage/voice_samples/.htaccess
+!storage/subtitles/.htaccess
+
+# Debug / temp logs
+storage/sub_debug.log
+storage/cmd_debug.txt
+
+# CI3 runtime logs
+application/logs/log-*.php
+
+# Legacy upload folders
+uploads/
+processed/
+
+# Python virtual environments & cache
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# Node / frontend build artifacts
+node_modules/
+frontend/node_modules/
+remotion/node_modules/
+*.log
+npm-debug.log*
+
+# IDE & OS
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Sensitive config (copy from .example files)
+application/config/database.php
+
+# Windows installer artifacts
+install.ps1

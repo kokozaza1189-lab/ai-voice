@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HyperShorts — AI Voice for Product Clips</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0a0f; color: #fff; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+input, textarea, select {
+  background: #111827; border: 1px solid #374151; color: #fff;
+  border-radius: 12px; padding: 12px 16px; width: 100%; outline: none;
+  font-family: inherit; font-size: 14px; transition: border-color .2s;
+}
+input:focus, textarea:focus, select:focus { border-color: #7c3aed; }
+
+.btn-p {
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  color: #fff; border: none; border-radius: 12px;
+  padding: 12px 28px; font-weight: 700; cursor: pointer;
+  font-size: 15px; font-family: inherit; transition: opacity .2s;
+}
+.btn-p:hover { opacity: .85; }
+.btn-p-yellow {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: #1a1a1a; border: none; border-radius: 12px;
+  padding: 13px 32px; font-weight: 800; cursor: pointer;
+  font-size: 16px; font-family: inherit;
+}
+.btn-o {
+  background: transparent; border: 1.5px solid #374151; color: #ccc;
+  border-radius: 12px; padding: 11px 28px; font-weight: 600;
+  cursor: pointer; font-size: 15px; font-family: inherit;
+}
+.btn-o:hover { border-color: #7c3aed; color: #fff; }
+
+.card { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.09); border-radius: 18px; }
+
+.tab-btn {
+  background: transparent; border: none; color: #9ca3af;
+  padding: 7px 14px; border-radius: 8px; cursor: pointer;
+  font-size: 13px; font-family: inherit;
+}
+.tab-btn:hover { color: #fff; background: rgba(255,255,255,.06); }
+.tab-btn.on { color: #c4b5fd; background: rgba(124,58,237,.18); }
+
+a.lnk { color: #a78bfa; cursor: pointer; text-decoration: underline; }
+
+@keyframes fu { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+.fu { animation: fu .24s ease; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 1s linear infinite; display: inline-block; }
+
+@keyframes wave {
+  0%,100% { transform: scaleY(1); }
+  50% { transform: scaleY(2.2); }
+}
+
+/* Badge */
+.badge-green { background:#14532d;color:#86efac;padding:2px 9px;border-radius:999px;font-size:11px; }
+.badge-yellow { background:#713f12;color:#fde68a;padding:2px 9px;border-radius:999px;font-size:11px; }
+.badge-gray  { background:#1f2937;color:#9ca3af;padding:2px 9px;border-radius:999px;font-size:11px; }
+.badge-red   { background:#7f1d1d;color:#fca5a5;padding:2px 9px;border-radius:999px;font-size:11px; }
+
+/* Toggle pill */
+.pill-btn {
+  padding: 6px 16px; border-radius: 999px; border: 1px solid #374151;
+  background: transparent; color: #9ca3af; cursor: pointer;
+  font-size: 13px; font-family: inherit; transition: all .15s;
+}
+.pill-btn.on { background: #7c3aed; border-color: #7c3aed; color: #fff; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     P0 — LANDING
+══════════════════════════════════════ -->
+<div id="p0">
+
+  <!-- NAV -->
+  <nav style="padding:16px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(10,10,15,.9);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#a855f7);display:flex;align-items:center;justify-content:center;font-size:18px">▶</div>
+      <span style="font-weight:900;font-size:18px;letter-spacing:-.5px">HyperShorts</span>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn-o" style="padding:8px 20px;font-size:14px" onclick="go(1)">เข้าสู่ระบบ</button>
+      <button class="btn-p" style="padding:8px 20px;font-size:14px" onclick="go(2)">ทดลองฟรี →</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div style="min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px;background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,58,237,.22) 0%, transparent 70%),#0a0a0f;text-align:center">
+
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.3);border-radius:999px;padding:6px 16px;font-size:13px;color:#c4b5fd;margin-bottom:28px">
+      ✨ ทำคลิปสั้น ง่ายมาก! &nbsp;·&nbsp; AI Voice Technology
+    </div>
+
+    <h1 style="font-size:clamp(32px,5.5vw,68px);font-weight:900;line-height:1.08;margin-bottom:20px;max-width:820px">
+      อัปคลิปสินค้า<br>
+      <span style="background:linear-gradient(90deg,#a855f7,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent">AI ใส่เสียงบรรยาย</span><br>
+      ให้อัตโนมัติ!
+    </h1>
+
+    <p style="color:#9ca3af;font-size:18px;max-width:560px;line-height:1.7;margin-bottom:16px">
+      เปลี่ยนวิดีโอธรรมดา ให้เป็นคลิปพร้อมขาย<br>
+      ใส่เสียงพากย์ AI · ใส่ซับอัตโนมัติ · พร้อมลงทุกแพลตฟอร์ม
+    </p>
+
+    <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;justify-content:center;font-size:14px;color:#6b7280">
+      <span style="color:#4ade80">✔ ใส่เสียงพากย์ AI</span>
+      <span style="color:#4ade80;margin-left:12px">✔ ใส่ซับอัตโนมัติ</span>
+      <span style="color:#4ade80;margin-left:12px">✔ พร้อมลงทุกแพลตฟอร์ม</span>
+    </div>
+
+    <div style="display:flex;gap:14px;margin-top:24px;margin-bottom:56px;flex-wrap:wrap;justify-content:center">
+      <button class="btn-p-yellow" onclick="go(2)" style="font-size:17px;padding:15px 40px">เริ่มใช้งานเลย →</button>
+      <button class="btn-o" onclick="go(1)" style="padding:15px 28px">เข้าสู่ระบบ</button>
+    </div>
+
+    <!-- Before / After -->
+    <div style="display:flex;align-items:center;gap:24px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:28px 36px;max-width:680px;width:100%">
+      <!-- Before -->
+      <div style="flex:1;text-align:center">
+        <div style="font-size:12px;color:#6b7280;background:#1f2937;border-radius:6px;padding:2px 10px;display:inline-block;margin-bottom:10px">ก่อนใช้</div>
+        <div style="width:100%;height:120px;background:#111827;border-radius:12px;border:1px solid #1f2937;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px">
+          <div style="width:36px;height:36px;border-radius:50%;background:#1f2937;border:2px solid #374151;display:flex;align-items:center;justify-content:center;font-size:16px">▶</div>
+          <div style="font-size:11px;color:#4b5563">วิดีโอเงียบ ไม่มีเสียง</div>
+        </div>
+      </div>
+      <!-- Arrow -->
+      <div style="font-size:28px;color:#7c3aed;font-weight:900">→</div>
+      <!-- After -->
+      <div style="flex:1;text-align:center">
+        <div style="font-size:12px;color:#a855f7;background:rgba(124,58,237,.2);border-radius:6px;padding:2px 10px;display:inline-block;margin-bottom:10px">หลังใช้</div>
+        <div style="width:100%;height:120px;background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(168,85,247,.08));border-radius:12px;border:1px solid rgba(124,58,237,.3);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px">
+          <div style="display:flex;gap:3px;align-items:flex-end;height:32px">
+            <div style="width:5px;height:14px;background:#7c3aed;border-radius:3px;animation:wave 1s .0s infinite"></div>
+            <div style="width:5px;height:24px;background:#a855f7;border-radius:3px;animation:wave 1s .1s infinite"></div>
+            <div style="width:5px;height:18px;background:#7c3aed;border-radius:3px;animation:wave 1s .2s infinite"></div>
+            <div style="width:5px;height:28px;background:#a855f7;border-radius:3px;animation:wave 1s .3s infinite"></div>
+            <div style="width:5px;height:20px;background:#7c3aed;border-radius:3px;animation:wave 1s .4s infinite"></div>
+            <div style="width:5px;height:26px;background:#a855f7;border-radius:3px;animation:wave 1s .5s infinite"></div>
+            <div style="width:5px;height:16px;background:#7c3aed;border-radius:3px;animation:wave 1s .6s infinite"></div>
+          </div>
+          <div style="font-size:14px;font-weight:700;color:#c4b5fd">ผิวสวย ไม่ต้องรอ!</div>
+          <div style="font-size:11px;color:#9ca3af">มีเสียงพากย์ + ซับ · น่าดู น่าเชื่อถือ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES 5 -->
+  <div style="padding:64px 24px;background:#0c0c14;border-top:1px solid rgba(255,255,255,.05)">
+    <h2 style="text-align:center;font-size:26px;font-weight:900;margin-bottom:8px">ครบจบในที่เดียว</h2>
+    <p style="text-align:center;color:#6b7280;font-size:15px;margin-bottom:44px">ทุกสิ่งที่คุณต้องการสร้างคลิปสินค้าให้ขายดี</p>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;max-width:1100px;margin:0 auto">
+      <div class="card" style="padding:24px;text-align:center">
+        <div style="width:48px;height:48px;border-radius:14px;background:rgba(124,58,237,.2);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:22px">🎙️</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:6px">AI พากย์เสียง</div>
+        <div style="font-size:12px;color:#6b7280;line-height:1.5">เสียงธรรมชาติ<br>หลายโทน หลายสไตล์</div>
+      </div>
+      <div class="card" style="padding:24px;text-align:center">
+        <div style="width:48px;height:48px;border-radius:14px;background:rgba(124,58,237,.2);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:22px">CC</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:6px">ใส่ซับอัตโนมัติ</div>
+        <div style="font-size:12px;color:#6b7280;line-height:1.5">อ่านง่าย<br>ดึงดูดทุกสายตา</div>
+      </div>
+      <div class="card" style="padding:24px;text-align:center">
+        <div style="width:48px;height:48px;border-radius:14px;background:rgba(124,58,237,.2);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:22px">✨</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:6px">AI คิดสคริปต์</div>
+        <div style="font-size:12px;color:#6b7280;line-height:1.5">Hook, CTA,<br>แฮชแท็ก ครบ</div>
+      </div>
+      <div class="card" style="padding:24px;text-align:center">
+        <div style="width:48px;height:48px;border-radius:14px;background:rgba(124,58,237,.2);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:22px">⊡</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:6px">ปรับขนาดอัตโนมัติ</div>
+        <div style="font-size:12px;color:#6b7280;line-height:1.5">รองรับทุกแพลตฟอร์ม<br>ในคลิกเดียว</div>
+      </div>
+      <div class="card" style="padding:24px;text-align:center">
+        <div style="width:48px;height:48px;border-radius:14px;background:rgba(124,58,237,.2);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:22px">↑</div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:6px">ส่งออกพร้อมโพสต์</div>
+        <div style="font-size:12px;color:#6b7280;line-height:1.5">TikTok, Reels,<br>Shorts และอีกมากมาย</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLATFORMS -->
+  <div style="padding:48px 24px;text-align:center;border-top:1px solid rgba(255,255,255,.05)">
+    <p style="font-size:14px;color:#4b5563;margin-bottom:18px">รองรับทุกแพลตฟอร์ม</p>
+    <div style="display:flex;justify-content:center;gap:20px;flex-wrap:wrap">
+      <span style="font-size:28px" title="TikTok">🎵</span>
+      <span style="font-size:28px" title="YouTube Shorts">▶</span>
+      <span style="font-size:28px" title="Instagram Reels">📷</span>
+      <span style="font-size:28px" title="Facebook">📘</span>
+    </div>
+    <p style="font-size:12px;color:#374151;margin-top:16px">TikTok · YouTube Shorts · Instagram Reels · Facebook Reels · และอื่นๆ</p>
+  </div>
+
+  <!-- CTA BOTTOM -->
+  <div style="padding:64px 24px;text-align:center;background:linear-gradient(135deg,rgba(124,58,237,.12) 0%,rgba(168,85,247,.06) 100%);border-top:1px solid rgba(124,58,237,.2)">
+    <h2 style="font-size:28px;font-weight:900;margin-bottom:8px">สร้างคลิปสั้นคุณภาพ</h2>
+    <p style="font-size:26px;font-weight:900;color:#fbbf24;margin-bottom:28px">ขายดี ยอดปัง!</p>
+    <button class="btn-p-yellow" onclick="go(2)" style="font-size:18px;padding:16px 48px">เริ่มใช้งานเลย →</button>
+    <p style="margin-top:18px;font-size:12px;color:#4b5563">DEMO · HyperShorts v1.0</p>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     P1 — LOGIN
+══════════════════════════════════════ -->
+<div id="p1" style="display:none;min-height:100vh;background:linear-gradient(135deg,#0a0a0f,#160025);align-items:center;justify-content:center;padding:24px">
+<div style="width:100%;max-width:380px" class="fu">
+  <div style="text-align:center;margin-bottom:32px">
+    <div style="display:inline-flex;width:52px;height:52px;border-radius:14px;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(135deg,#7c3aed,#a855f7);margin-bottom:14px">▶</div>
+    <h1 style="font-size:26px;font-weight:900;margin-bottom:6px">เข้าสู่ระบบ</h1>
+    <p style="color:#6b7280;font-size:13px">HyperShorts Platform</p>
+  </div>
+  <div style="display:grid;gap:14px">
+    <div><label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:6px">อีเมล</label>
+      <input type="email" id="l-email" value="admin@demo.com"></div>
+    <div><label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:6px">รหัสผ่าน</label>
+      <input type="password" id="l-pass" value="demo1234"></div>
+    <button class="btn-p" style="width:100%;margin-top:4px" onclick="doLogin()">เข้าสู่ระบบ</button>
+  </div>
+  <p style="text-align:center;color:#6b7280;font-size:13px;margin-top:20px">
+    ยังไม่มีบัญชี? <a class="lnk" onclick="go(2)">สมัครฟรี</a>
+  </p>
+  <p style="text-align:center;margin-top:8px"><a class="lnk" style="font-size:12px" onclick="go(0)">← หน้าแรก</a></p>
+  <div style="margin-top:18px;padding:11px 14px;border-radius:10px;background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.25);font-size:12px;color:#9ca3af">
+    🔑 Demo: admin@demo.com / demo1234
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     P2 — REGISTER
+══════════════════════════════════════ -->
+<div id="p2" style="display:none;min-height:100vh;background:linear-gradient(135deg,#0a0a0f,#160025);align-items:center;justify-content:center;padding:24px">
+<div style="width:100%;max-width:380px" class="fu">
+  <div style="text-align:center;margin-bottom:32px">
+    <div style="display:inline-flex;width:52px;height:52px;border-radius:14px;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(135deg,#7c3aed,#a855f7);margin-bottom:14px">▶</div>
+    <h1 style="font-size:26px;font-weight:900;margin-bottom:6px">สมัครใช้งาน</h1>
+    <p style="color:#6b7280;font-size:13px">ทดลองฟรี 14 วัน · ไม่ต้องบัตรเครดิต</p>
+  </div>
+  <div style="display:grid;gap:14px">
+    <div><label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:6px">ชื่อร้าน / แบรนด์</label>
+      <input type="text" placeholder="เช่น ร้าน ABC Beauty"></div>
+    <div><label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:6px">อีเมล</label>
+      <input type="email" placeholder="you@shop.com"></div>
+    <div><label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:6px">รหัสผ่าน</label>
+      <input type="password" placeholder="8+ ตัวอักษร"></div>
+    <button class="btn-p" style="width:100%;margin-top:4px" onclick="go(3)">สร้างบัญชีฟรี →</button>
+  </div>
+  <p style="text-align:center;color:#6b7280;font-size:13px;margin-top:20px">
+    มีบัญชีแล้ว? <a class="lnk" onclick="go(1)">เข้าสู่ระบบ</a>
+  </p>
+  <p style="text-align:center;margin-top:8px"><a class="lnk" style="font-size:12px" onclick="go(0)">← หน้าแรก</a></p>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     P3 — DASHBOARD
+══════════════════════════════════════ -->
+<div id="p3" style="display:none;min-height:100vh;background:#0a0a0f">
+
+  <nav style="background:#0c0c18;border-bottom:1px solid #1a1a2e;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#7c3aed,#a855f7);display:flex;align-items:center;justify-content:center;font-size:16px">▶</div>
+      <span style="font-weight:900;font-size:16px">HyperShorts</span>
+      <span style="font-size:11px;padding:2px 10px;border-radius:999px;background:#2e1065;color:#c4b5fd;margin-left:4px">Demo Shop</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:4px">
+      <button class="tab-btn on" id="tb0" onclick="dtab(0)">🎬 คลิปทั้งหมด</button>
+      <button class="tab-btn"    id="tb1" onclick="dtab(1)">🎙️ เสียง</button>
+      <button class="tab-btn"    id="tb2" onclick="dtab(2)">⚙️ ตั้งค่า</button>
+      <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;margin-left:10px;cursor:pointer" onclick="go(0)">A</div>
+    </div>
+  </nav>
+
+  <div style="max-width:1100px;margin:0 auto;padding:28px 20px">
+
+    <!-- top row -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px">
+      <div>
+        <h1 style="font-size:20px;font-weight:900;margin-bottom:3px">Dashboard</h1>
+        <p style="color:#6b7280;font-size:13px">สวัสดี Admin 👋 — ร้านค้า Demo Shop</p>
+      </div>
+      <button class="btn-p" onclick="go(4);initWizard()" style="font-size:13px;padding:10px 22px">+ อัปโหลดคลิปใหม่</button>
+    </div>
+
+    <!-- stats -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px">
+      <div class="card" style="padding:18px">
+        <div style="font-size:24px;margin-bottom:6px">🎬</div>
+        <div style="font-size:24px;font-weight:900">8 <span style="font-size:12px;color:#6b7280;font-weight:400">คลิป</span></div>
+        <div style="font-size:12px;color:#6b7280;margin-top:3px">ประมวลผลแล้ว</div>
+      </div>
+      <div class="card" style="padding:18px">
+        <div style="font-size:24px;margin-bottom:6px">📊</div>
+        <div style="font-size:24px;font-weight:900">42 <span style="font-size:12px;color:#6b7280;font-weight:400">/50</span></div>
+        <div style="font-size:12px;color:#6b7280;margin-top:3px">โควต้าคงเหลือ</div>
+        <div style="margin-top:7px;background:#1f2937;border-radius:3px;height:3px">
+          <div style="width:84%;height:100%;background:linear-gradient(90deg,#7c3aed,#a855f7);border-radius:3px"></div>
+        </div>
+      </div>
+      <div class="card" style="padding:18px">
+        <div style="font-size:24px;margin-bottom:6px">💾</div>
+        <div style="font-size:24px;font-weight:900">1.8 <span style="font-size:12px;color:#6b7280;font-weight:400">GB</span></div>
+        <div style="font-size:12px;color:#6b7280;margin-top:3px">พื้นที่ใช้งาน</div>
+      </div>
+      <div class="card" style="padding:18px">
+        <div style="font-size:24px;margin-bottom:6px">📈</div>
+        <div style="font-size:24px;font-weight:900">3x <span style="font-size:12px;color:#6b7280;font-weight:400">avg</span></div>
+        <div style="font-size:12px;color:#6b7280;margin-top:3px">ยอดชมเพิ่มขึ้น</div>
+      </div>
+    </div>
+
+    <!-- tab: clips -->
+    <div id="dtc0">
+      <div style="font-weight:700;margin-bottom:14px">📁 คลิปสินค้าของคุณ</div>
+      <div id="clip-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px"></div>
+    </div>
+
+    <!-- tab: voices -->
+    <div id="dtc1" style="display:none">
+      <div class="card" style="padding:24px">
+        <div style="font-weight:700;margin-bottom:16px">🎙️ เสียงพากย์ที่บันทึกไว้</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+          <div class="card" style="padding:18px;text-align:center">
+            <div style="font-size:32px;margin-bottom:8px">👩</div>
+            <div style="font-weight:700;font-size:14px">เสียงหญิง พรีเมียม</div>
+            <div style="font-size:12px;color:#6b7280;margin:4px 0 10px">ไทย · อ่อนโยน · 30-40</div>
+            <span class="badge-green">ใช้งานอยู่</span>
+          </div>
+          <div class="card" style="padding:18px;text-align:center">
+            <div style="font-size:32px;margin-bottom:8px">👨</div>
+            <div style="font-weight:700;font-size:14px">เสียงชาย น่าเชื่อถือ</div>
+            <div style="font-size:12px;color:#6b7280;margin:4px 0 10px">ไทย · Professional</div>
+            <span class="badge-gray">สำรอง</span>
+          </div>
+          <div class="card" style="padding:18px;text-align:center;border-style:dashed;cursor:pointer" onclick="go(4);initWizard()">
+            <div style="font-size:32px;margin-bottom:8px">➕</div>
+            <div style="font-weight:700;font-size:14px">Clone เสียงใหม่</div>
+            <div style="font-size:12px;color:#a78bfa;margin-top:4px">อัปโหลดตัวอย่าง 10-30 วิ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- tab: settings -->
+    <div id="dtc2" style="display:none">
+      <div class="card" style="padding:24px;max-width:460px">
+        <div style="font-weight:700;margin-bottom:16px">⚙️ ตั้งค่าบัญชี</div>
+        <div style="display:grid;gap:14px">
+          <div><label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:6px">ชื่อร้าน</label><input value="Demo Shop"></div>
+          <div><label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:6px">Plan</label><input value="Pro — 50 คลิป/เดือน" readonly style="opacity:.5"></div>
+          <div><label style="display:block;font-size:13px;color:#9ca3af;margin-bottom:6px">ภาษาหลัก</label>
+            <select><option>ภาษาไทย (th)</option><option>English (en)</option></select></div>
+          <button class="btn-p" style="width:auto">บันทึก</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     P4 — WIZARD (6 steps)
+══════════════════════════════════════ -->
+<div id="p4" style="display:none;min-height:100vh;background:#0a0a0f;padding:28px 20px">
+<div style="max-width:760px;margin:0 auto">
+
+  <button onclick="go(3)" style="background:none;border:none;color:#6b7280;cursor:pointer;font-size:14px;margin-bottom:20px;font-family:inherit">← กลับ Dashboard</button>
+
+  <h1 style="font-size:20px;font-weight:900;margin-bottom:4px">+ อัปโหลดคลิปสินค้า</h1>
+  <p style="color:#6b7280;font-size:13px;margin-bottom:28px">AI จะวิเคราะห์คลิป สร้างสคริปต์ และใส่เสียงบรรยายให้อัตโนมัติ</p>
+
+  <!-- Step indicator -->
+  <div style="display:flex;align-items:center;margin-bottom:32px;overflow-x:auto;padding-bottom:4px">
+    <div id="si0" class="sitem on"><div class="snum">1</div><span>อัปโหลด</span></div>
+    <div class="sline"></div>
+    <div id="si1" class="sitem"><div class="snum">2</div><span>AI วิเคราะห์</span></div>
+    <div class="sline"></div>
+    <div id="si2" class="sitem"><div class="snum">3</div><span>เสียงพากย์</span></div>
+    <div class="sline"></div>
+    <div id="si3" class="sitem"><div class="snum">4</div><span>สร้างเสียง</span></div>
+    <div class="sline"></div>
+    <div id="si4" class="sitem"><div class="snum">5</div><span>ใส่เสียง</span></div>
+    <div class="sline"></div>
+    <div id="si5" class="sitem"><div class="snum">6</div><span>Export</span></div>
+  </div>
+
+  <!-- ─── STEP 0: UPLOAD ─────────────────────── -->
+  <div id="sc0">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <!-- Upload zone -->
+      <div>
+        <div id="drop-zone" onclick="fakeFileClick()"
+          style="border:2px dashed #374151;border-radius:18px;padding:48px 24px;text-align:center;cursor:pointer;transition:all .2s;background:rgba(255,255,255,.02)"
+          onmouseover="this.style.borderColor='#7c3aed'" onmouseout="this.style.borderColor='#374151'">
+          <div style="font-size:40px;margin-bottom:14px">☁️</div>
+          <div style="font-weight:700;margin-bottom:6px">ลากไฟล์มาวางที่นี่</div>
+          <div style="font-size:13px;color:#6b7280;margin-bottom:16px">หรือกดเพื่อเลือกไฟล์</div>
+          <button class="btn-p" style="font-size:13px;padding:9px 22px" onclick="event.stopPropagation();fakeFileClick()">เลือกไฟล์</button>
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:#4b5563;text-align:center">รองรับ MP4, MOV, AVI · สูงสุด 2GB</div>
+
+        <!-- Fake upload progress (hidden) -->
+        <div id="upload-prog" style="display:none;margin-top:14px">
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+            <span id="upload-filename" style="color:#9ca3af">กำลังอัปโหลด…</span>
+            <span id="upload-pct" style="color:#a78bfa">0%</span>
+          </div>
+          <div style="background:#1f2937;border-radius:4px;height:6px;overflow:hidden">
+            <div id="upload-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#7c3aed,#a855f7);transition:width .3s"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video preview mock -->
+      <div>
+        <div style="background:#111827;border-radius:16px;border:1px solid #1f2937;overflow:hidden">
+          <div id="vid-preview-empty" style="height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#374151">
+            <div style="font-size:36px">🎥</div>
+            <div style="font-size:13px">ตัวอย่างวิดีโอ</div>
+          </div>
+          <div id="vid-preview-ready" style="display:none;height:200px;background:linear-gradient(135deg,#111827,#1a0a2e);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+            <div style="font-size:44px">📦</div>
+            <div style="font-size:14px;font-weight:700;color:#c4b5fd" id="vid-name">natural_serum_15s.mp4</div>
+            <div style="font-size:12px;color:#9ca3af" id="vid-meta">15.2 MB · 0:15 · 1080×1920</div>
+          </div>
+          <div style="padding:12px 16px;border-top:1px solid #1f2937;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:12px;color:#6b7280">▶ 0:00 / 0:15</span>
+            <span style="font-size:12px;color:#4b5563">🔇</span>
+          </div>
+        </div>
+        <div style="margin-top:10px;padding:10px 14px;border-radius:10px;background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);font-size:12px;color:#9ca3af">
+          💡 รองรับคลิปสินค้าที่ไม่มีเสียง หรือมีแค่เพลงพื้นหลัง
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:18px">
+      <button class="btn-p" id="step0-next" onclick="stepTo(1)" disabled style="opacity:.4">ถัดไป: AI วิเคราะห์ →</button>
+    </div>
+  </div>
+
+  <!-- ─── STEP 1: AI ANALYZE ─────────────────── -->
+  <div id="sc1" style="display:none">
+    <!-- Analyzing state (shown briefly) -->
+    <div id="analyzing-state">
+      <div class="card" style="padding:36px;text-align:center">
+        <div style="font-size:48px;margin-bottom:16px" id="ai-icon">🔍</div>
+        <h2 style="font-size:18px;font-weight:900;margin-bottom:8px">AI กำลังวิเคราะห์คลิป…</h2>
+        <p style="font-size:13px;color:#6b7280;margin-bottom:24px">วิเคราะห์สินค้า · กลุ่มเป้าหมาย · โทนการสื่อสาร</p>
+        <div style="background:#1f2937;border-radius:6px;height:6px;overflow:hidden;max-width:300px;margin:0 auto">
+          <div id="ai-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#7c3aed,#a855f7);transition:width .4s"></div>
+        </div>
+        <div id="ai-status" style="font-size:12px;color:#6b7280;margin-top:10px">เริ่มต้นการวิเคราะห์…</div>
+      </div>
+    </div>
+
+    <!-- Result state (shown after analyze) -->
+    <div id="analyze-result" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <!-- Analysis tags -->
+        <div class="card" style="padding:22px">
+          <div style="font-weight:700;margin-bottom:14px">🔍 ผลการวิเคราะห์</div>
+          <div style="display:grid;gap:10px;font-size:13px">
+            <div style="display:flex;gap:10px;align-items:flex-start">
+              <span style="color:#9ca3af;min-width:90px">วิเคราะห์หัวข้อ</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <span style="background:rgba(124,58,237,.2);color:#c4b5fd;padding:2px 8px;border-radius:4px;font-size:11px">ชุดเซรั่ม</span>
+                <span style="background:rgba(124,58,237,.2);color:#c4b5fd;padding:2px 8px;border-radius:4px;font-size:11px">บำรุงผิว</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center">
+              <span style="color:#9ca3af;min-width:90px">หมวดหมู่</span>
+              <span style="background:rgba(124,58,237,.15);color:#a78bfa;padding:2px 10px;border-radius:4px;font-size:12px">สกิน / เซรั่ม</span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start">
+              <span style="color:#9ca3af;min-width:90px">กลุ่มเป้าหมาย</span>
+              <span style="font-size:12px">ผู้หญิง 20-40 ปี</span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start">
+              <span style="color:#9ca3af;min-width:90px">โทนสื่อสาร</span>
+              <div style="display:flex;gap:5px;flex-wrap:wrap">
+                <span style="background:#1f2937;padding:2px 8px;border-radius:4px;font-size:11px">น่าเชื่อถือ</span>
+                <span style="background:#1f2937;padding:2px 8px;border-radius:4px;font-size:11px">อ่อนโยน</span>
+                <span style="background:#1f2937;padding:2px 8px;border-radius:4px;font-size:11px">พรีเมียม</span>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center">
+              <span style="color:#9ca3af;min-width:90px">ความยาวแนะนำ</span>
+              <span style="font-size:12px">15-30 วินาที</span>
+            </div>
+          </div>
+        </div>
+        <!-- AI Script -->
+        <div class="card" style="padding:22px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div style="font-weight:700">✨ สคริปต์ที่ AI สร้างให้</div>
+            <button onclick="regenScript()" style="background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3);color:#a78bfa;border-radius:8px;padding:5px 12px;cursor:pointer;font-size:12px;font-family:inherit">↺ สร้างใหม่</button>
+          </div>
+          <textarea id="ai-script" style="height:130px;resize:none;font-size:13px;line-height:1.7;border-color:rgba(124,58,237,.3)">เซรั่มบำรุงผิวเข้มข้นจากธรรมชาติ พื้นผิวที่ชุ่มชื้น เปล่งปลั่ง ดูสุขภาพดี ด้วยสารสกัดคุณภาพสูง เพื่อผิวสวยในแบบที่คุณมั่นใจ</textarea>
+          <div style="font-size:12px;color:#6b7280;margin-top:6px">✏️ แก้ไขสคริปต์ได้ตามต้องการ</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:16px">
+        <button class="btn-o" onclick="stepTo(0)">← ย้อนกลับ</button>
+        <button class="btn-p" onclick="stepTo(2)">ถัดไป: เลือกเสียง →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── STEP 2: VOICE SELECTION ───────────── -->
+  <div id="sc2" style="display:none">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <!-- Left: filters -->
+      <div class="card" style="padding:22px">
+        <div style="font-weight:700;margin-bottom:16px">🎙️ เลือกเสียงพากย์ (Voice Over)</div>
+        <div style="font-size:13px;color:#9ca3af;margin-bottom:6px">เพศ</div>
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          <button class="pill-btn" onclick="pickPill(this,'gender')">ชาย</button>
+          <button class="pill-btn on" onclick="pickPill(this,'gender')">หญิง</button>
+        </div>
+        <div style="font-size:13px;color:#9ca3af;margin-bottom:6px">ช่วงอายุ</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="pill-btn" onclick="pickPill(this,'age')">เด็ก</button>
+          <button class="pill-btn" onclick="pickPill(this,'age')">วัยรุ่น</button>
+          <button class="pill-btn" onclick="pickPill(this,'age')">20-30</button>
+          <button class="pill-btn on" onclick="pickPill(this,'age')">30-40</button>
+          <button class="pill-btn" onclick="pickPill(this,'age')">40+</button>
+        </div>
+        <div style="font-size:13px;color:#9ca3af;margin-bottom:6px">โทนเสียง</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
+          <button class="pill-btn" onclick="pickPill(this,'tone')">อ่อนโยน</button>
+          <button class="pill-btn" onclick="pickPill(this,'tone')">เป็นมิตร</button>
+          <button class="pill-btn on" onclick="pickPill(this,'tone')">พรีเมียม</button>
+          <button class="pill-btn" onclick="pickPill(this,'tone')">สดใส</button>
+          <button class="pill-btn" onclick="pickPill(this,'tone')">น่าเชื่อถือ</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:13px;color:#9ca3af;white-space:nowrap">ความเร็ว</span>
+          <input type="range" min="0.7" max="1.5" step="0.1" value="1.0"
+            style="flex:1;background:transparent;accent-color:#7c3aed"
+            oninput="document.getElementById('spd-val').textContent=this.value+'x'">
+          <span id="spd-val" style="font-size:13px;color:#a78bfa;min-width:34px">1.0x</span>
+        </div>
+      </div>
+      <!-- Right: preview + clone -->
+      <div style="display:grid;gap:12px">
+        <div class="card" style="padding:20px">
+          <div style="font-weight:700;margin-bottom:12px">▶ ตัวอย่างเสียง</div>
+          <div style="background:#0c0c18;border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px">
+            <button onclick="playVoiceSample()" style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a855f7);border:none;cursor:pointer;font-size:16px;flex-shrink:0" id="vsplay-btn">▶</button>
+            <div style="flex:1">
+              <div style="display:flex;gap:3px;align-items:center;height:24px">
+                <div id="vw0" style="width:4px;height:8px;background:#7c3aed;border-radius:2px"></div>
+                <div id="vw1" style="width:4px;height:14px;background:#a855f7;border-radius:2px"></div>
+                <div id="vw2" style="width:4px;height:10px;background:#7c3aed;border-radius:2px"></div>
+                <div id="vw3" style="width:4px;height:18px;background:#a855f7;border-radius:2px"></div>
+                <div id="vw4" style="width:4px;height:12px;background:#7c3aed;border-radius:2px"></div>
+                <div id="vw5" style="width:4px;height:16px;background:#a855f7;border-radius:2px"></div>
+                <div id="vw6" style="width:4px;height:9px;background:#7c3aed;border-radius:2px"></div>
+                <div id="vw7" style="width:4px;height:20px;background:#a855f7;border-radius:2px"></div>
+                <div id="vw8" style="width:4px;height:13px;background:#7c3aed;border-radius:2px"></div>
+                <div id="vw9" style="width:4px;height:17px;background:#a855f7;border-radius:2px"></div>
+              </div>
+            </div>
+            <span style="font-size:12px;color:#6b7280">0:00/0:08</span>
+          </div>
+        </div>
+        <div class="card" style="padding:20px">
+          <div style="font-weight:700;margin-bottom:4px">🎤 หรือ Clone เสียงของคุณ</div>
+          <div style="font-size:12px;color:#6b7280;margin-bottom:12px">อัปโหลดไฟล์เสียงตัวอย่าง 10-30 วินาที</div>
+          <div style="border:1.5px dashed #374151;border-radius:10px;padding:16px;text-align:center;cursor:pointer;font-size:13px;color:#6b7280">
+            <div style="font-size:22px;margin-bottom:6px">🎵</div>
+            อัปโหลดเสียง
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:16px">
+      <button class="btn-o" onclick="stepTo(1)">← ย้อนกลับ</button>
+      <button class="btn-p" onclick="stepTo(3)">ถัดไป: สร้างเสียง →</button>
+    </div>
+  </div>
+
+  <!-- ─── STEP 3: GENERATE VOICE ────────────── -->
+  <div id="sc3" style="display:none">
+    <div class="card" style="padding:28px">
+      <div style="font-weight:700;font-size:16px;margin-bottom:20px">⚡ AI สร้างเสียงบรรยาย</div>
+      <div style="display:grid;gap:10px;font-size:13px;color:#9ca3af;margin-bottom:22px">
+        <div id="gtask0" style="display:flex;align-items:center;gap:10px">
+          <span id="gi0">⏳</span> สร้างเสียงจากสคริปต์
+        </div>
+        <div id="gtask1" style="display:flex;align-items:center;gap:10px">
+          <span id="gi1">⏳</span> ปรับความเร็วและโทนเสียง
+        </div>
+        <div id="gtask2" style="display:flex;align-items:center;gap:10px">
+          <span id="gi2">⏳</span> ทำให้เสียงธรรมชาติ ไม่อ่านหยุนยนต์
+        </div>
+        <div id="gtask3" style="display:flex;align-items:center;gap:10px">
+          <span id="gi3">⏳</span> พร้อมซิงค์กับคลิป
+        </div>
+      </div>
+      <!-- big waveform animation -->
+      <div style="background:#0c0c18;border-radius:14px;padding:20px;margin-bottom:16px">
+        <div id="gen-label" style="font-size:13px;color:#6b7280;margin-bottom:10px">กำลังสร้างเสียงบรรยาย…</div>
+        <div style="display:flex;gap:4px;align-items:center;height:40px" id="gen-wave">
+          <div style="width:6px;height:10px;background:#7c3aed;border-radius:3px"></div>
+          <div style="width:6px;height:20px;background:#a855f7;border-radius:3px"></div>
+          <div style="width:6px;height:30px;background:#7c3aed;border-radius:3px"></div>
+          <div style="width:6px;height:24px;background:#a855f7;border-radius:3px"></div>
+          <div style="width:6px;height:36px;background:#7c3aed;border-radius:3px"></div>
+          <div style="width:6px;height:28px;background:#a855f7;border-radius:3px"></div>
+          <div style="width:6px;height:18px;background:#7c3aed;border-radius:3px"></div>
+          <div style="width:6px;height:32px;background:#a855f7;border-radius:3px"></div>
+          <div style="width:6px;height:22px;background:#7c3aed;border-radius:3px"></div>
+          <div style="width:6px;height:26px;background:#a855f7;border-radius:3px"></div>
+          <div style="width:6px;height:14px;background:#7c3aed;border-radius:3px"></div>
+          <div style="width:6px;height:38px;background:#a855f7;border-radius:3px"></div>
+        </div>
+        <div style="margin-top:10px;background:#1f2937;border-radius:4px;height:6px;overflow:hidden">
+          <div id="gen-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#7c3aed,#a855f7);transition:width .4s"></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:6px">
+          <span id="gen-pct" style="font-size:13px;color:#a78bfa">0%</span>
+        </div>
+      </div>
+      <div id="gen-done" style="display:none;padding:12px 16px;border-radius:10px;background:rgba(20,83,45,.2);border:1px solid #16a34a;font-size:13px">
+        ✅ สร้างเสียงสำเร็จ! — 0:15 นาที · Thai Female Premium · พร้อมซิงค์
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:16px">
+      <button class="btn-o" onclick="stepTo(2)">← ย้อนกลับ</button>
+      <button class="btn-p" id="step3-next" onclick="stepTo(4)" disabled style="opacity:.4">ถัดไป: ใส่เสียงลงคลิป →</button>
+    </div>
+  </div>
+
+  <!-- ─── STEP 4: MERGE / TIMELINE ─────────── -->
+  <div id="sc4" style="display:none">
+    <div class="card" style="padding:22px">
+      <div style="font-weight:700;margin-bottom:16px">🎬 ใส่เสียงลงในคลิปวิดีโอ</div>
+      <div style="font-size:13px;color:#6b7280;margin-bottom:18px">ระบบจะใส่เสียงบรรยายลงในคลิป พร้อมปรับระดับเสียงให้อัตโนมัติ</div>
+
+      <!-- Timeline -->
+      <div style="background:#0c0c18;border-radius:14px;padding:16px;overflow:hidden">
+        <!-- time ruler -->
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:#374151;margin-bottom:8px;padding:0 4px">
+          <span>0:00</span><span>0:03</span><span>0:06</span><span>0:09</span><span>0:12</span><span>0:15</span>
+        </div>
+        <!-- video track -->
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+          <span style="font-size:11px;color:#6b7280;min-width:42px">🎥 วิดีโอ</span>
+          <div style="flex:1;height:36px;background:linear-gradient(90deg,#1e1b4b,#2e1065);border-radius:6px;border:1px solid #3b0764;position:relative;overflow:hidden">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;padding:0 10px">
+              <div style="display:flex;gap:3px;align-items:center;opacity:.6">
+                <div style="width:4px;height:14px;background:#7c3aed;border-radius:2px"></div>
+                <div style="width:4px;height:22px;background:#a855f7;border-radius:2px"></div>
+                <div style="width:4px;height:16px;background:#7c3aed;border-radius:2px"></div>
+                <div style="width:4px;height:28px;background:#a855f7;border-radius:2px"></div>
+                <div style="width:4px;height:18px;background:#7c3aed;border-radius:2px"></div>
+              </div>
+              <span style="font-size:11px;color:#c4b5fd;margin-left:10px">natural_serum_15s.mp4</span>
+            </div>
+          </div>
+        </div>
+        <!-- audio track -->
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:11px;color:#6b7280;min-width:42px">🎙️ เสียง</span>
+          <div style="flex:1;height:36px;background:linear-gradient(90deg,#064e3b,#065f46);border-radius:6px;border:1px solid #047857;position:relative;overflow:hidden">
+            <div style="position:absolute;inset:0;display:flex;align-items:center;padding:0 10px;gap:2px">
+              <div id="tl0" style="width:4px;height:10px;background:#34d399;border-radius:2px"></div>
+              <div id="tl1" style="width:4px;height:18px;background:#10b981;border-radius:2px"></div>
+              <div id="tl2" style="width:4px;height:26px;background:#34d399;border-radius:2px"></div>
+              <div id="tl3" style="width:4px;height:20px;background:#10b981;border-radius:2px"></div>
+              <div id="tl4" style="width:4px;height:30px;background:#34d399;border-radius:2px"></div>
+              <div id="tl5" style="width:4px;height:16px;background:#10b981;border-radius:2px"></div>
+              <div id="tl6" style="width:4px;height:22px;background:#34d399;border-radius:2px"></div>
+              <div id="tl7" style="width:4px;height:28px;background:#10b981;border-radius:2px"></div>
+              <div id="tl8" style="width:4px;height:14px;background:#34d399;border-radius:2px"></div>
+              <div id="tl9" style="width:4px;height:24px;background:#10b981;border-radius:2px"></div>
+              <span style="font-size:11px;color:#6ee7b7;margin-left:8px">AI Voice — พรีเมียม หญิง</span>
+            </div>
+          </div>
+        </div>
+        <!-- playhead -->
+        <div style="margin-top:10px;position:relative;height:3px;background:#1f2937;border-radius:2px">
+          <div id="playhead" style="position:absolute;top:-3px;width:2px;height:9px;background:#a855f7;border-radius:1px;left:0%;transition:left .1s"></div>
+          <div id="tl-progress" style="height:100%;width:0%;background:linear-gradient(90deg,#7c3aed,#a855f7);border-radius:2px;transition:width .1s"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+          <button id="tl-play" onclick="toggleTimeline()" style="background:linear-gradient(135deg,#7c3aed,#a855f7);border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:15px">▶</button>
+          <div style="font-size:12px;color:#9ca3af">ระดับเสียง: <strong style="color:#a78bfa">Auto</strong></div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;gap:10px;font-size:13px">
+        <div style="flex:1;padding:12px;border-radius:10px;background:#111827;border:1px solid #1f2937;text-align:center">
+          <div style="color:#6b7280;font-size:12px">ก่อนใส่เสียง</div>
+          <div style="font-weight:700;color:#4b5563">🔇 ไม่มีเสียง</div>
+        </div>
+        <div style="font-size:20px;display:flex;align-items:center;color:#7c3aed">→</div>
+        <div style="flex:1;padding:12px;border-radius:10px;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.3);text-align:center">
+          <div style="color:#9ca3af;font-size:12px">หลังใส่เสียง</div>
+          <div style="font-weight:700;color:#c4b5fd">🎙️ มีเสียงบรรยาย</div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;margin-top:16px">
+      <button class="btn-o" onclick="stepTo(2)">← ย้อนกลับ</button>
+      <button class="btn-p" onclick="stepTo(5)">ถัดไป: Export →</button>
+    </div>
+  </div>
+
+  <!-- ─── STEP 5: EXPORT ─────────────────────── -->
+  <div id="sc5" style="display:none">
+    <div class="card" style="padding:22px;margin-bottom:14px">
+      <div style="font-weight:700;margin-bottom:16px">📤 ส่งออกวิดีโอพร้อมใช้</div>
+      <div style="font-size:13px;color:#6b7280;margin-bottom:16px">เลือกแพลตฟอร์มที่ต้องการ · ระบบจะปรับขนาดให้อัตโนมัติ</div>
+
+      <!-- Platform grid -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px" id="plat-grid">
+        <label id="pl-tiktok" style="border:1.5px solid #7c3aed;background:rgba(124,58,237,.15);border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer">
+          <input type="checkbox" name="plat" value="tiktok" checked style="display:none">
+          <div style="font-size:24px;margin-bottom:6px">🎵</div>
+          <div style="font-weight:700;font-size:12px">TikTok</div>
+          <div style="font-size:10px;color:#9ca3af;margin-top:2px">9:16 · 1080×1920</div>
+        </label>
+        <label id="pl-ytshorts" style="border:1px solid #374151;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer" onclick="togglePlatform(this,'ytshorts')">
+          <div style="font-size:24px;margin-bottom:6px">▶</div>
+          <div style="font-weight:700;font-size:12px;color:#9ca3af">YT Shorts</div>
+          <div style="font-size:10px;color:#4b5563;margin-top:2px">9:16 · 1080×1920</div>
+        </label>
+        <label id="pl-reels" style="border:1px solid #374151;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer" onclick="togglePlatform(this,'reels')">
+          <div style="font-size:24px;margin-bottom:6px">📷</div>
+          <div style="font-weight:700;font-size:12px;color:#9ca3af">IG Reels</div>
+          <div style="font-size:10px;color:#4b5563;margin-top:2px">9:16 · 1080×1920</div>
+        </label>
+        <label id="pl-fb" style="border:1px solid #374151;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer" onclick="togglePlatform(this,'fb')">
+          <div style="font-size:24px;margin-bottom:6px">📘</div>
+          <div style="font-weight:700;font-size:12px;color:#9ca3af">FB Reels</div>
+          <div style="font-size:10px;color:#4b5563;margin-top:2px">9:16 · 1080×1920</div>
+        </label>
+        <label id="pl-fbfeed" style="border:1px solid #374151;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer" onclick="togglePlatform(this,'fbfeed')">
+          <div style="font-size:24px;margin-bottom:6px">📰</div>
+          <div style="font-weight:700;font-size:12px;color:#9ca3af">FB Feed</div>
+          <div style="font-size:10px;color:#4b5563;margin-top:2px">4:5 · 1080×1350</div>
+        </label>
+        <label id="pl-yt" style="border:1px solid #374151;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer" onclick="togglePlatform(this,'yt')">
+          <div style="font-size:24px;margin-bottom:6px">📺</div>
+          <div style="font-weight:700;font-size:12px;color:#9ca3af">YouTube</div>
+          <div style="font-size:10px;color:#4b5563;margin-top:2px">16:9 · 1920×1080</div>
+        </label>
+        <label id="pl-sq" style="border:1px solid #374151;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer" onclick="togglePlatform(this,'sq')">
+          <div style="font-size:24px;margin-bottom:6px">⬜</div>
+          <div style="font-weight:700;font-size:12px;color:#9ca3af">Square</div>
+          <div style="font-size:10px;color:#4b5563;margin-top:2px">1:1 · 1080×1080</div>
+        </label>
+        <label id="pl-custom" style="border:1.5px dashed #374151;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer" onclick="togglePlatform(this,'custom')">
+          <div style="font-size:24px;margin-bottom:6px">⊡</div>
+          <div style="font-weight:700;font-size:12px;color:#9ca3af">Custom</div>
+          <div style="font-size:10px;color:#4b5563;margin-top:2px">กำหนดเอง</div>
+        </label>
+      </div>
+
+      <!-- Export button -->
+      <button class="btn-p" id="export-now-btn" onclick="doExport()" style="width:100%;font-size:16px;padding:16px;font-weight:800">
+        Export Now ↓
+      </button>
+
+      <!-- Export progress -->
+      <div id="export-prog" style="display:none;margin-top:16px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px">
+          <span id="export-label" style="color:#9ca3af">กำลัง Export…</span>
+          <span id="export-pct" style="color:#a78bfa">0%</span>
+        </div>
+        <div style="background:#1f2937;border-radius:4px;height:8px;overflow:hidden">
+          <div id="export-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#7c3aed,#a855f7);transition:width .4s"></div>
+        </div>
+      </div>
+
+      <!-- Done -->
+      <div id="export-done" style="display:none;margin-top:16px;padding:20px;border-radius:14px;background:rgba(20,83,45,.18);border:1px solid #16a34a;text-align:center">
+        <div style="font-size:40px;margin-bottom:10px">✅</div>
+        <div style="font-size:17px;font-weight:900;margin-bottom:4px">Export เสร็จแล้ว!</div>
+        <div style="font-size:13px;color:#9ca3af;margin-bottom:16px">วิดีโอพร้อมลง TikTok / Reels / Shorts แล้ว</div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="btn-p" style="font-size:14px;padding:10px 24px">⬇️ ดาวน์โหลด MP4</button>
+          <button class="btn-o" style="font-size:14px;padding:10px 24px" onclick="go(3)">กลับ Dashboard</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:flex-start">
+      <button class="btn-o" onclick="stepTo(4)">← ย้อนกลับ</button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<style>
+.sitem { display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-width:62px; }
+.snum { width:30px;height:30px;border-radius:50%;background:#1f2937;border:2px solid #374151;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;transition:all .2s; }
+.sitem span { font-size:11px;color:#6b7280;white-space:nowrap; }
+.sitem.on .snum { background:linear-gradient(135deg,#7c3aed,#a855f7);border-color:transparent;color:#fff; }
+.sitem.on span { color:#c4b5fd; }
+.sline { flex:1;height:2px;background:#1f2937;margin:0 6px;margin-bottom:16px; }
+</style>
+
+<script>
+// ── Navigation ──
+const IDS  = ['p0','p1','p2','p3','p4'];
+const FLEX = [false,true,true,false,false];
+
+function go(n) {
+  IDS.forEach(id => { document.getElementById(id).style.display = 'none'; });
+  const el = document.getElementById(IDS[n]);
+  el.style.display = FLEX[n] ? 'flex' : 'block';
+  window.scrollTo(0,0);
+}
+
+function doLogin() {
+  const e = document.getElementById('l-email').value.trim();
+  const p = document.getElementById('l-pass').value;
+  if (e === 'admin@demo.com' && p === 'demo1234') go(3);
+  else alert('❌ Demo: admin@demo.com / demo1234');
+}
+
+// ── Dashboard tabs ──
+function dtab(n) {
+  for(let i=0;i<3;i++){
+    document.getElementById('dtc'+i).style.display = i===n?'block':'none';
+    document.getElementById('tb'+i).classList.toggle('on', i===n);
+  }
+}
+
+// ── Build clip grid ──
+const DEMO_CLIPS = [
+  {title:'Natural Serum 15s',   status:'done',  fmt:'TikTok', thumb:'🧴', dur:'0:15', date:'23 พ.ค.'},
+  {title:'Face Cream Review',   status:'done',  fmt:'Reels',  thumb:'💄', dur:'0:22', date:'22 พ.ค.'},
+  {title:'Vitamin C Serum',     status:'proc',  fmt:'TikTok', thumb:'🍋', dur:'0:18', date:'22 พ.ค.'},
+  {title:'Sunscreen SPF50',     status:'done',  fmt:'Shorts', thumb:'☀️', dur:'0:12', date:'21 พ.ค.'},
+  {title:'Eye Cream Promo',     status:'draft', fmt:'TikTok', thumb:'👁',  dur:'—',    date:'20 พ.ค.'},
+  {title:'Toner กุหลาบ',       status:'done',  fmt:'Reels',  thumb:'🌹', dur:'0:20', date:'19 พ.ค.'},
+];
+const stMap = {
+  done:  {bg:'#14532d',fg:'#86efac',label:'เสร็จแล้ว'},
+  proc:  {bg:'#713f12',fg:'#fde68a',label:'กำลังสร้าง'},
+  draft: {bg:'#1f2937',fg:'#9ca3af',label:'แบบร่าง'},
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const grid = document.getElementById('clip-grid');
+  if(!grid) return;
+  DEMO_CLIPS.forEach(c => {
+    const st = stMap[c.status];
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.cssText = 'overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s';
+    card.onmouseover = () => { card.style.transform='translateY(-3px)'; card.style.boxShadow='0 8px 28px rgba(124,58,237,.22)'; };
+    card.onmouseout  = () => { card.style.transform=''; card.style.boxShadow=''; };
+    card.innerHTML = `
+      <div style="height:140px;background:linear-gradient(135deg,#0f0a1e,#1a0a2e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative">
+        <div style="font-size:38px">${c.thumb}</div>
+        <div style="display:flex;gap:3px;align-items:flex-end;height:22px">
+          ${[10,16,22,14,20,12,18].map((h,i)=>`<div style="width:4px;height:${h}px;background:${i%2?'#a855f7':'#7c3aed'};border-radius:2px;opacity:${c.status==='done'?1:.3}"></div>`).join('')}
+        </div>
+        <div style="position:absolute;top:8px;right:10px;font-size:10px;padding:2px 8px;border-radius:999px;background:${st.bg};color:${st.fg}">${st.label}</div>
+        <div style="position:absolute;top:8px;left:10px;font-size:10px;color:#4b5563;background:#0c0c18;padding:1px 6px;border-radius:4px">${c.fmt}</div>
+      </div>
+      <div style="padding:12px 14px">
+        <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px">${c.title}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:11px;color:#6b7280">${c.dur} · ${c.date}</span>
+          <button onclick="event.stopPropagation()" style="background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3);color:#a78bfa;border-radius:6px;padding:2px 9px;cursor:pointer;font-size:11px;font-family:inherit">▶</button>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+});
+
+// ── Wizard ──
+let wState = { uploaded:false };
+
+function initWizard() {
+  wState = { uploaded:false };
+  stepTo(0);
+  document.getElementById('upload-prog').style.display = 'none';
+  document.getElementById('vid-preview-ready').style.display = 'none';
+  document.getElementById('vid-preview-empty').style.display = 'flex';
+  document.getElementById('step0-next').disabled = true;
+  document.getElementById('step0-next').style.opacity = '.4';
+}
+
+function stepTo(n) {
+  for(let i=0;i<6;i++){
+    const sc = document.getElementById('sc'+i);
+    if(sc) sc.style.display = i===n ? 'block' : 'none';
+    const si = document.getElementById('si'+i);
+    if(si) si.classList.toggle('on', i<=n);
+  }
+  window.scrollTo(0,0);
+  if(n===1) startAnalyze();
+  if(n===3) startGenVoice();
+}
+
+// ── Step 0: Fake file upload ──
+function fakeFileClick() {
+  const filenames = ['natural_serum_15s.mp4','face_cream_promo.mp4','sunscreen_product.mp4'];
+  const fname = filenames[Math.floor(Math.random()*filenames.length)];
+  document.getElementById('upload-prog').style.display = 'block';
+  document.getElementById('upload-filename').textContent = fname;
+  let pct = 0;
+  const tick = setInterval(() => {
+    pct += Math.random()*18 + 6;
+    if(pct >= 100){ pct=100; clearInterval(tick);
+      setTimeout(() => {
+        document.getElementById('upload-prog').style.display = 'none';
+        document.getElementById('vid-preview-empty').style.display = 'none';
+        document.getElementById('vid-preview-ready').style.display = 'flex';
+        document.getElementById('vid-name').textContent = fname;
+        document.getElementById('drop-zone').style.borderColor = '#7c3aed';
+        document.getElementById('drop-zone').style.background = 'rgba(124,58,237,.06)';
+        const next = document.getElementById('step0-next');
+        next.disabled = false; next.style.opacity = '1';
+        wState.uploaded = true;
+      }, 200);
+    }
+    document.getElementById('upload-bar').style.width = pct+'%';
+    document.getElementById('upload-pct').textContent = Math.floor(pct)+'%';
+  }, 120);
+}
+
+// ── Step 1: AI Analyze ──
+const aiMsgs = ['กำลังอ่าน frame ของวิดีโอ…','วิเคราะห์สินค้าและบรรจุภัณฑ์…','ระบุกลุ่มเป้าหมาย…','สร้างสคริปต์ที่เหมาะสม…','เสร็จสิ้นการวิเคราะห์ ✨'];
+function startAnalyze() {
+  document.getElementById('analyzing-state').style.display = 'block';
+  document.getElementById('analyze-result').style.display = 'none';
+  let p = 0, mi = 0;
+  const tick = setInterval(() => {
+    p += 22;
+    document.getElementById('ai-bar').style.width = Math.min(p,95)+'%';
+    document.getElementById('ai-status').textContent = aiMsgs[Math.min(mi++, aiMsgs.length-1)];
+    if(p>=95){ clearInterval(tick);
+      setTimeout(()=>{
+        document.getElementById('ai-bar').style.width = '100%';
+        setTimeout(()=>{
+          document.getElementById('analyzing-state').style.display = 'none';
+          document.getElementById('analyze-result').style.display = 'block';
+        }, 300);
+      }, 400);
+    }
+  }, 500);
+}
+
+function regenScript() {
+  const scripts = [
+    'เซรั่มบำรุงผิวเข้มข้นจากธรรมชาติ พื้นผิวที่ชุ่มชื้น เปล่งปลั่ง ดูสุขภาพดี ด้วยสารสกัดคุณภาพสูง เพื่อผิวสวยในแบบที่คุณมั่นใจ',
+    'ผิวชุ่มชื้น เปล่งปลั่ง เหมือนดูแลจากข้างใน Natural Serum สูตรเข้มข้น ซึมเร็ว ไม่เหนียวเหนอะ เหมาะกับทุกสภาพผิว',
+    'สูตรเด็ดจากธรรมชาติ บำรุงผิวลึกถึงชั้น Dermis ผิวแน่น กระชับ มีออร่าทันใจ ใช้แล้วติดใจแน่นอน!',
+  ];
+  document.getElementById('ai-script').value = scripts[Math.floor(Math.random()*scripts.length)];
+}
+
+// ── Step 2: Voice pills ──
+function pickPill(btn, group) {
+  btn.closest('div').querySelectorAll('.pill-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+let vSamplePlaying = false, vSampleTimer = null, vSampleFrame = 0;
+function playVoiceSample() {
+  vSamplePlaying = !vSamplePlaying;
+  document.getElementById('vsplay-btn').textContent = vSamplePlaying ? '⏸' : '▶';
+  if(vSamplePlaying){
+    vSampleTimer = setInterval(() => {
+      vSampleFrame++;
+      if(vSampleFrame > 60){ vSampleFrame=0; vSamplePlaying=false; clearInterval(vSampleTimer); document.getElementById('vsplay-btn').textContent='▶'; return; }
+      for(let i=0;i<10;i++){
+        const h = 6 + Math.abs(Math.sin(vSampleFrame/5 + i*0.6))*14;
+        const el = document.getElementById('vw'+i);
+        if(el) el.style.height = h+'px';
+      }
+    }, 60);
+  } else { clearInterval(vSampleTimer); }
+}
+
+// ── Step 3: Generate Voice ──
+const gTasks = ['สร้างเสียงจากสคริปต์','ปรับความเร็วและโทนเสียง','ทำให้เสียงธรรมชาติ','พร้อมซิงค์กับคลิป'];
+function startGenVoice() {
+  document.getElementById('step3-next').disabled = true;
+  document.getElementById('step3-next').style.opacity = '.4';
+  document.getElementById('gen-done').style.display = 'none';
+  document.getElementById('gen-bar').style.width = '0%';
+  document.getElementById('gen-pct').textContent = '0%';
+  gTasks.forEach((_,i) => { document.getElementById('gi'+i).textContent = '⏳'; });
+  let step = 0, pct = 0;
+  const total = 4, dur = 800;
+  const doTask = () => {
+    if(step >= total){ onGenDone(); return; }
+    document.getElementById('gi'+step).textContent = '⟳';
+    let tp = 0;
+    const iv = setInterval(() => {
+      tp += 8; pct = (step/total*100) + (tp/total);
+      document.getElementById('gen-bar').style.width = Math.min(pct,97)+'%';
+      document.getElementById('gen-pct').textContent = Math.floor(pct)+'%';
+      // animate wave
+      for(let i=0;i<12;i++){
+        const ws = document.getElementById('gen-wave').children[i];
+        if(ws){ const h = 8 + Math.abs(Math.sin(pct/4 + i*0.5))*28; ws.style.height=h+'px'; }
+      }
+      if(tp>=100){ clearInterval(iv); document.getElementById('gi'+step).textContent='✅'; step++; setTimeout(doTask,200); }
+    }, dur/12);
+  };
+  setTimeout(doTask, 300);
+}
+
+function onGenDone() {
+  document.getElementById('gen-bar').style.width = '100%';
+  document.getElementById('gen-pct').textContent = '100%';
+  document.getElementById('gen-label').textContent = 'สร้างเสียงสำเร็จ! ✅';
+  document.getElementById('gen-done').style.display = 'block';
+  const next = document.getElementById('step3-next');
+  next.disabled = false; next.style.opacity = '1';
+}
+
+// ── Step 4: Timeline playback ──
+let tlPlaying = false, tlTimer = null, tlFrame = 0;
+function toggleTimeline() {
+  tlPlaying = !tlPlaying;
+  document.getElementById('tl-play').textContent = tlPlaying ? '⏸' : '▶';
+  if(tlPlaying){
+    tlTimer = setInterval(() => {
+      tlFrame++;
+      const pct = (tlFrame/150)*100;
+      document.getElementById('tl-progress').style.width = pct+'%';
+      document.getElementById('playhead').style.left = pct+'%';
+      for(let i=0;i<10;i++){
+        const h = 8 + Math.abs(Math.sin(tlFrame/6+i*0.7))*20;
+        const el = document.getElementById('tl'+i);
+        if(el) el.style.height = h+'px';
+      }
+      if(tlFrame >= 150){ clearInterval(tlTimer); tlPlaying=false; tlFrame=0; document.getElementById('tl-play').textContent='▶'; }
+    }, 60);
+  } else { clearInterval(tlTimer); }
+}
+
+// ── Step 5: Platform toggle ──
+const activePlats = new Set(['tiktok']);
+function togglePlatform(el, id) {
+  if(activePlats.has(id)){ activePlats.delete(id); el.style.border='1px solid #374151'; el.style.background='transparent'; el.querySelector('div:nth-child(2)').style.color='#9ca3af'; }
+  else { activePlats.add(id); el.style.border='1.5px solid #7c3aed'; el.style.background='rgba(124,58,237,.15)'; el.querySelector('div:nth-child(2)').style.color='#c4b5fd'; }
+}
+
+function doExport() {
+  document.getElementById('export-prog').style.display = 'block';
+  document.getElementById('export-done').style.display = 'none';
+  document.getElementById('export-bar').style.width = '0%';
+  document.getElementById('export-now-btn').disabled = true;
+  document.getElementById('export-now-btn').style.opacity = '.5';
+  const plats = [...activePlats];
+  let step = 0, pct = 0;
+  const steps = plats.length * 5;
+  const tick = () => {
+    step++;
+    pct = Math.min(Math.round(step/steps*100), 100);
+    const pi = Math.floor((step-1)/(steps/plats.length));
+    document.getElementById('export-label').textContent = `กำลัง Export ${plats[pi]?.toUpperCase() || ''} (${pct}%)…`;
+    document.getElementById('export-bar').style.width = pct+'%';
+    document.getElementById('export-pct').textContent = pct+'%';
+    if(step >= steps){
+      document.getElementById('export-prog').style.display = 'none';
+      document.getElementById('export-done').style.display = 'block';
+    } else { setTimeout(tick, 280); }
+  };
+  setTimeout(tick, 280);
+}
+</script>
+</body>
+</html>

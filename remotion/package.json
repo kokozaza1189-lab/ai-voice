@@ -1,0 +1,22 @@
+{
+  "name": "hypershorts-remotion",
+  "version": "0.1.0",
+  "description": "HyperShorts — Remotion Video Templates (Phase 3)",
+  "scripts": {
+    "dev":    "remotion studio",
+    "render": "ts-node render.ts",
+    "build":  "remotion bundle"
+  },
+  "dependencies": {
+    "remotion":         "^4.0.0",
+    "@remotion/player": "^4.0.0",
+    "@remotion/cli":    "^4.0.0",
+    "react":            "^18.0.0",
+    "react-dom":        "^18.0.0"
+  },
+  "devDependencies": {
+    "typescript":  "^5.0.0",
+    "@types/react":"^18.0.0",
+    "ts-node":     "^10.0.0"
+  }
+}

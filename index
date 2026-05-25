@@ -1,0 +1,25 @@
+# HyperShorts Requirements Document (req.md)
+
+AI-Powered Thai Voice Video Creation SaaS Platform
+
+Core Features:
+- AI Content Generation
+- Thai AI Voice
+- Voice Cloning
+- AI Subtitle
+- Multi-platform Export
+- Remotion Rendering
+- OmniVoice Integration
+
+Tech Stack:
+- Next.js
+- NestJS
+- PostgreSQL
+- Redis
+- BullMQ
+- Remotion
+- FFmpeg
+- OmniVoice
+- WhisperX
+- Docker
+- Docker

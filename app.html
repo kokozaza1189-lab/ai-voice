@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HyperShorts — AI Voice Platform</title>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   RESET + BASE
+═══════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:        #0a0a0f;
+  --bg2:       #0f0f1a;
+  --bg3:       #13131f;
+  --card:      #16162a;
+  --border:    #1e1e35;
+  --border2:   #2a2a45;
+  --purple:    #7c3aed;
+  --purple2:   #6d28d9;
+  --purple-l:  #a78bfa;
+  --purple-xl: #ede9fe;
+  --yellow:    #fbbf24;
+  --yellow2:   #f59e0b;
+  --green:     #34d399;
+  --red:       #f87171;
+  --blue:      #60a5fa;
+  --text:      #e2e8f0;
+  --text2:     #94a3b8;
+  --text3:     #64748b;
+  --radius:    12px;
+  --shadow:    0 4px 24px rgba(0,0,0,.5);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans Thai', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+a { color: var(--purple-l); text-decoration: none; }
+a:hover { color: var(--purple-xl); }
+input, textarea, select, button { font-family: inherit; font-size: inherit; }
+button { cursor: pointer; border: none; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* ═══════════════════════════════════════════════════════════
+   UTILITIES
+═══════════════════════════════════════════════════════════ */
+.hidden { display: none !important; }
+.flex   { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: .5rem; }
+.gap-2 { gap: 1rem; }
+.gap-3 { gap: 1.5rem; }
+.gap-4 { gap: 2rem; }
+.mt-1 { margin-top: .5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mb-1 { margin-bottom: .5rem; }
+.mb-2 { margin-bottom: 1rem; }
+.text-sm   { font-size: .85rem; }
+.text-xs   { font-size: .75rem; }
+.text-lg   { font-size: 1.125rem; }
+.text-xl   { font-size: 1.25rem; }
+.text-2xl  { font-size: 1.5rem; }
+.font-bold { font-weight: 700; }
+.text-muted { color: var(--text2); }
+.text-purple { color: var(--purple-l); }
+.text-green  { color: var(--green); }
+.text-red    { color: var(--red); }
+.text-yellow { color: var(--yellow); }
+.w-full { width: 100%; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+@media (max-width: 640px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════════════════ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .65rem 1.4rem; border-radius: 8px; font-weight: 600;
+  font-size: .9rem; transition: all .2s; white-space: nowrap;
+}
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary   { background: var(--purple); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--purple2); transform: translateY(-1px); box-shadow: 0 4px 15px rgba(124,58,237,.4); }
+.btn-yellow    { background: var(--yellow); color: #000; font-weight: 800; }
+.btn-yellow:hover:not(:disabled) { background: var(--yellow2); transform: translateY(-1px); }
+.btn-outline   { background: transparent; border: 1.5px solid var(--border2); color: var(--text2); }
+.btn-outline:hover:not(:disabled) { border-color: var(--purple-l); color: var(--purple-l); }
+.btn-ghost     { background: transparent; color: var(--text2); }
+.btn-ghost:hover:not(:disabled) { background: var(--bg3); color: var(--text); }
+.btn-danger    { background: #7f1d1d; color: var(--red); border: 1.5px solid #991b1b; }
+.btn-danger:hover:not(:disabled) { background: #991b1b; }
+.btn-sm { padding: .45rem 1rem; font-size: .8rem; }
+.btn-lg { padding: .85rem 2rem; font-size: 1rem; }
+.btn-icon { width: 36px; height: 36px; padding: 0; border-radius: 8px; }
+
+/* ═══════════════════════════════════════════════════════════
+   INPUTS
+═══════════════════════════════════════════════════════════ */
+.form-group { margin-bottom: 1.25rem; }
+.form-group label { display: block; font-size: .85rem; font-weight: 600; color: var(--text2); margin-bottom: .45rem; }
+.input {
+  width: 100%; background: var(--bg2); border: 1.5px solid var(--border);
+  color: var(--text); border-radius: 8px; padding: .7rem 1rem;
+  transition: border-color .2s;
+}
+.input:focus { outline: none; border-color: var(--purple); }
+.input.error { border-color: var(--red); }
+textarea.input { min-height: 120px; resize: vertical; }
+
+/* ═══════════════════════════════════════════════════════════
+   CARD
+═══════════════════════════════════════════════════════════ */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+}
+.card-sm { padding: 1rem; }
+.card-hover { transition: border-color .2s, transform .2s; }
+.card-hover:hover { border-color: var(--border2); transform: translateY(-2px); }
+
+/* ═══════════════════════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════════════════════ */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10,10,15,.9); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  height: 60px; padding: 0 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-size: 1.2rem; font-weight: 800; letter-spacing: -.02em;
+  background: linear-gradient(135deg, var(--purple), var(--purple-l));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.nav-logo span { -webkit-text-fill-color: var(--yellow); }
+.nav-links { display: flex; align-items: center; gap: .5rem; }
+.nav-link { padding: .4rem .8rem; border-radius: 6px; color: var(--text2);
+            font-size: .85rem; font-weight: 500; transition: all .15s; }
+.nav-link:hover, .nav-link.active { color: var(--text); background: var(--bg3); }
+.nav-user { display: flex; align-items: center; gap: .75rem; }
+.avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple), var(--purple-l));
+  display: flex; align-items: center; justify-content: center;
+  font-size: .85rem; font-weight: 700; color: white;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MAIN LAYOUT
+═══════════════════════════════════════════════════════════ */
+#app { padding-top: 60px; min-height: 100vh; }
+.page { display: none; min-height: calc(100vh - 60px); }
+.page.active { display: block; }
+.container { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+.container-sm { max-width: 480px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+/* ═══════════════════════════════════════════════════════════
+   AUTH PAGES
+═══════════════════════════════════════════════════════════ */
+.auth-page {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 0%, rgba(124,58,237,.15) 0%, transparent 60%);
+  padding: 2rem;
+}
+.auth-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 2.5rem; width: 100%; max-width: 420px;
+  box-shadow: var(--shadow);
+}
+.auth-logo { text-align: center; margin-bottom: 2rem; }
+.auth-logo h1 { font-size: 1.8rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--purple), var(--purple-l));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.auth-logo p { color: var(--text2); font-size: .9rem; margin-top: .25rem; }
+.divider { text-align: center; color: var(--text3); font-size: .8rem; margin: 1rem 0;
+           position: relative; }
+.divider::before, .divider::after {
+  content: ''; position: absolute; top: 50%; width: 42%; height: 1px;
+  background: var(--border);
+}
+.divider::before { left: 0; } .divider::after { right: 0; }
+.demo-badge {
+  background: rgba(124,58,237,.1); border: 1px solid rgba(124,58,237,.2);
+  border-radius: 8px; padding: .75rem 1rem; margin-bottom: 1.25rem;
+  font-size: .8rem; color: var(--purple-l);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════════════════════════ */
+.dashboard-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+}
+.dashboard-title { font-size: 1.6rem; font-weight: 800; }
+.stats-bar {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem;
+}
+@media (max-width: 768px) { .stats-bar { grid-template-columns: repeat(2,1fr); } }
+.stat-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+.stat-value { font-size: 1.8rem; font-weight: 800; color: var(--purple-l); }
+.stat-label { font-size: .8rem; color: var(--text2); margin-top: .25rem; }
+
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+.project-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; transition: all .2s; cursor: pointer;
+}
+.project-card:hover { border-color: var(--purple); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+.project-thumb {
+  width: 100%; aspect-ratio: 16/9; background: var(--bg2); position: relative; overflow: hidden;
+}
+.project-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.project-thumb-placeholder {
+  width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, rgba(124,58,237,.1), rgba(167,139,250,.05));
+  font-size: 2.5rem; color: var(--purple);
+}
+.project-info { padding: 1rem; }
+.project-title { font-weight: 700; margin-bottom: .5rem; font-size: .95rem; }
+.project-meta { display: flex; justify-content: space-between; align-items: center; }
+.status-badge {
+  display: inline-flex; align-items: center; gap: .25rem;
+  padding: .2rem .6rem; border-radius: 4px; font-size: .72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.status-uploaded    { background: rgba(96,165,250,.1); color: var(--blue); }
+.status-analyzed    { background: rgba(167,139,250,.1); color: var(--purple-l); }
+.status-tts_done    { background: rgba(251,191,36,.1);  color: var(--yellow); }
+.status-voice_ready { background: rgba(251,191,36,.1);  color: var(--yellow); }
+.status-merged      { background: rgba(52,211,153,.1);  color: var(--green); }
+.status-exported    { background: rgba(52,211,153,.2);  color: var(--green); }
+.status-failed      { background: rgba(248,113,113,.1); color: var(--red); }
+
+.empty-state { text-align: center; padding: 4rem 2rem; color: var(--text2); }
+.empty-icon { font-size: 4rem; margin-bottom: 1rem; }
+.empty-state h3 { font-size: 1.2rem; color: var(--text); margin-bottom: .5rem; }
+
+/* ═══════════════════════════════════════════════════════════
+   WIZARD
+═══════════════════════════════════════════════════════════ */
+.wizard-wrap { padding-top: 60px; min-height: 100vh;
+  background: radial-gradient(ellipse at 20% 50%, rgba(124,58,237,.06) 0%, transparent 50%); }
+.wizard-header { padding: 2rem 1.5rem 1rem; max-width: 900px; margin: 0 auto; }
+.wizard-header h2 { font-size: 1.5rem; font-weight: 800; }
+.wizard-header p { color: var(--text2); font-size: .9rem; margin-top: .25rem; }
+
+/* Step progress bar */
+.step-bar { max-width: 900px; margin: 0 auto; padding: 1rem 1.5rem 2rem; }
+.steps { display: flex; align-items: center; }
+.step-item { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.step-dot {
+  width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem; font-weight: 700; color: var(--text3);
+  background: var(--bg3); transition: all .3s; z-index: 1;
+}
+.step-dot.active { border-color: var(--purple); background: var(--purple); color: white; box-shadow: 0 0 0 4px rgba(124,58,237,.2); }
+.step-dot.done   { border-color: var(--green); background: rgba(52,211,153,.1); color: var(--green); }
+.step-label { font-size: .7rem; color: var(--text3); margin-top: .35rem; text-align: center; white-space: nowrap; }
+.step-label.active { color: var(--purple-l); font-weight: 600; }
+.step-line { flex: 1; height: 2px; background: var(--border); margin: 0 .25rem; margin-bottom: 1.5rem; transition: background .3s; }
+.step-line.done { background: var(--green); }
+.step-line.active { background: var(--purple); }
+
+.wizard-body { max-width: 900px; margin: 0 auto; padding: 0 1.5rem 2rem; }
+.wizard-panel { display: none; animation: fadeSlide .3s ease; }
+.wizard-panel.active { display: block; }
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.wizard-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+  flex-wrap: wrap; gap: 1rem;
+}
+.wizard-footer-right { display: flex; gap: .75rem; }
+
+/* ═══════════════════════════════════════════════════════════
+   UPLOAD ZONE
+═══════════════════════════════════════════════════════════ */
+.drop-zone {
+  border: 2px dashed var(--border2); border-radius: var(--radius);
+  padding: 3rem 2rem; text-align: center; cursor: pointer;
+  transition: all .2s; background: var(--bg2);
+}
+.drop-zone:hover, .drop-zone.dragover {
+  border-color: var(--purple); background: rgba(124,58,237,.05);
+}
+.drop-zone-icon { font-size: 3rem; margin-bottom: 1rem; }
+.drop-zone h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+.drop-zone p { color: var(--text2); font-size: .85rem; }
+
+.progress-bar-wrap { background: var(--bg2); border-radius: 999px; height: 8px; overflow: hidden; margin: .5rem 0; }
+.progress-bar { height: 100%; border-radius: 999px;
+  background: linear-gradient(90deg, var(--purple), var(--purple-l));
+  transition: width .3s; }
+.progress-text { font-size: .8rem; color: var(--text2); text-align: right; }
+
+/* ═══════════════════════════════════════════════════════════
+   VIDEO INFO CARD
+═══════════════════════════════════════════════════════════ */
+.video-preview-wrap { border-radius: var(--radius); overflow: hidden; background: #000; aspect-ratio: 16/9; }
+.video-preview-wrap video { width: 100%; height: 100%; object-fit: contain; }
+.info-table { width: 100%; }
+.info-table tr td { padding: .45rem 0; font-size: .85rem; }
+.info-table tr td:first-child { color: var(--text2); width: 40%; }
+
+/* ═══════════════════════════════════════════════════════════
+   VOICE PICKER
+═══════════════════════════════════════════════════════════ */
+.voice-card {
+  border: 2px solid var(--border); border-radius: var(--radius); padding: 1.25rem;
+  cursor: pointer; transition: all .2s; background: var(--bg2);
+}
+.voice-card:hover { border-color: var(--border2); }
+.voice-card.selected { border-color: var(--purple); background: rgba(124,58,237,.07); }
+.voice-card .voice-name { font-size: 1rem; font-weight: 700; margin-bottom: .25rem; }
+.voice-card .voice-meta { font-size: .8rem; color: var(--text2); }
+.voice-gender-badge {
+  display: inline-block; padding: .2rem .5rem; border-radius: 4px;
+  font-size: .72rem; font-weight: 700;
+}
+.badge-f { background: rgba(236,72,153,.12); color: #f9a8d4; }
+.badge-m { background: rgba(96,165,250,.12); color: var(--blue); }
+
+.speed-slider { width: 100%; accent-color: var(--purple); cursor: pointer; }
+.speed-labels { display: flex; justify-content: space-between; font-size: .75rem; color: var(--text3); margin-top: .25rem; }
+
+/* ═══════════════════════════════════════════════════════════
+   TTS / MERGE STATUS
+═══════════════════════════════════════════════════════════ */
+.job-card {
+  background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 1.5rem; text-align: center;
+}
+.job-spinner {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 3px solid var(--border2); border-top-color: var(--purple);
+  animation: spin .8s linear infinite; margin: 0 auto 1rem;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.job-status-icon { font-size: 3rem; margin-bottom: 1rem; }
+.audio-player { width: 100%; margin-top: 1rem; border-radius: 8px; }
+.audio-player::-webkit-media-controls-panel { background: var(--bg3); }
+
+/* ═══════════════════════════════════════════════════════════
+   EXPORT PLATFORMS
+═══════════════════════════════════════════════════════════ */
+.platform-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+@media (max-width: 640px) { .platform-grid { grid-template-columns: repeat(2, 1fr); } }
+.platform-card {
+  border: 2px solid var(--border); border-radius: var(--radius); padding: 1rem;
+  cursor: pointer; transition: all .2s; background: var(--bg2); text-align: center;
+  user-select: none;
+}
+.platform-card:hover { border-color: var(--border2); }
+.platform-card.selected { border-color: var(--purple); background: rgba(124,58,237,.07); }
+.platform-card.done     { border-color: var(--green);  background: rgba(52,211,153,.06); }
+.platform-icon { font-size: 2rem; margin-bottom: .5rem; }
+.platform-name { font-weight: 700; font-size: .9rem; }
+.platform-size { font-size: .75rem; color: var(--text2); margin-top: .25rem; }
+.platform-dl   { display: inline-flex; align-items: center; gap: .35rem;
+                 margin-top: .5rem; font-size: .75rem; color: var(--green); font-weight: 600; }
+
+/* ═══════════════════════════════════════════════════════════
+   PROJECT DETAIL PAGE
+═══════════════════════════════════════════════════════════ */
+.detail-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 1.5rem; }
+@media (max-width: 768px) { .detail-grid { grid-template-columns: 1fr; } }
+.detail-section { margin-bottom: 1.5rem; }
+.detail-section h3 { font-size: .95rem; font-weight: 700; color: var(--text2);
+  text-transform: uppercase; letter-spacing: .06em; margin-bottom: 1rem; }
+
+/* ═══════════════════════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════════════════════ */
+#toast-wrap {
+  position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999;
+  display: flex; flex-direction: column; gap: .5rem;
+}
+.toast {
+  min-width: 280px; max-width: 400px;
+  background: var(--card); border: 1px solid var(--border2);
+  border-radius: 10px; padding: .9rem 1.1rem;
+  display: flex; align-items: flex-start; gap: .75rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+  animation: toastIn .25s ease; font-size: .875rem;
+}
+.toast.out { animation: toastOut .25s ease forwards; }
+@keyframes toastIn  { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes toastOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(30px); } }
+.toast-icon { font-size: 1.1rem; flex-shrink: 0; }
+.toast-body { flex: 1; }
+.toast-title { font-weight: 700; margin-bottom: .15rem; }
+.toast-msg   { color: var(--text2); font-size: .82rem; }
+.toast-success { border-left: 3px solid var(--green); }
+.toast-error   { border-left: 3px solid var(--red); }
+.toast-info    { border-left: 3px solid var(--blue); }
+.toast-warn    { border-left: 3px solid var(--yellow); }
+
+/* ═══════════════════════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,.7); backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 1rem;
+}
+.modal {
+  background: var(--card); border: 1px solid var(--border2);
+  border-radius: 16px; padding: 2rem; max-width: 480px; width: 100%;
+  box-shadow: var(--shadow); animation: fadeSlide .2s ease;
+}
+.modal h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
+.modal-footer { display: flex; gap: .75rem; justify-content: flex-end; margin-top: 1.5rem; }
+
+/* ═══════════════════════════════════════════════════════════
+   LOADING OVERLAY
+═══════════════════════════════════════════════════════════ */
+.page-loader {
+  position: fixed; inset: 0; z-index: 2000;
+  background: var(--bg); display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 1rem;
+}
+.page-loader-spinner {
+  width: 56px; height: 56px; border-radius: 50%;
+  border: 4px solid var(--border); border-top-color: var(--purple);
+  animation: spin 1s linear infinite;
+}
+.page-loader p { color: var(--text2); font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ NAVBAR ══════════════════════════════ -->
+<nav id="navbar" class="hidden">
+  <a href="#dashboard" class="nav-logo">Hyper<span>Shorts</span></a>
+  <div class="nav-links">
+    <a href="#dashboard" class="nav-link" data-nav="dashboard">คลังโปรเจกต์</a>
+    <a href="#upload" class="nav-link" data-nav="upload">+ สร้างใหม่</a>
+  </div>
+  <div class="nav-user" id="nav-user-info">
+    <div id="nav-quota" class="text-sm text-muted"></div>
+    <div class="avatar" id="nav-avatar">?</div>
+    <button class="btn btn-ghost btn-sm" onclick="logout()">ออกจากระบบ</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════ APP ══════════════════════════════ -->
+<div id="app">
+
+<!-- ── PAGE: LOGIN ── -->
+<div id="page-login" class="page auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <h1>HyperShorts</h1>
+      <p>AI Voice-Over สำหรับวิดีโอสินค้าไทย</p>
+    </div>
+    <div class="demo-badge">
+      🔑 Demo: <strong>admin@demo.com</strong> / <strong>demo1234</strong>
+    </div>
+    <form id="login-form">
+      <div class="form-group">
+        <label>อีเมล</label>
+        <input type="email" id="login-email" class="input" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>รหัสผ่าน</label>
+        <input type="password" id="login-pass" class="input" placeholder="••••••••" required>
+      </div>
+      <div id="login-error" class="text-sm text-red hidden" style="margin-bottom:.75rem"></div>
+      <button type="submit" class="btn btn-primary w-full btn-lg" id="login-btn">
+        <span id="login-btn-text">เข้าสู่ระบบ</span>
+      </button>
+    </form>
+    <div class="divider mt-2 mb-1">หรือ</div>
+    <a href="#register" class="btn btn-outline w-full" style="justify-content:center">สมัครสมาชิกใหม่</a>
+  </div>
+</div>
+
+<!-- ── PAGE: REGISTER ── -->
+<div id="page-register" class="page auth-page">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <h1>HyperShorts</h1>
+      <p>สร้างบัญชีใหม่</p>
+    </div>
+    <form id="reg-form">
+      <div class="form-group">
+        <label>ชื่อ</label>
+        <input type="text" id="reg-name" class="input" placeholder="ชื่อของคุณ" required>
+      </div>
+      <div class="form-group">
+        <label>ชื่อร้าน (ไม่บังคับ)</label>
+        <input type="text" id="reg-shop" class="input" placeholder="ชื่อร้านค้า">
+      </div>
+      <div class="form-group">
+        <label>อีเมล</label>
+        <input type="email" id="reg-email" class="input" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>รหัสผ่าน</label>
+        <input type="password" id="reg-pass" class="input" placeholder="อย่างน้อย 6 ตัวอักษร" required>
+      </div>
+      <div id="reg-error" class="text-sm text-red hidden" style="margin-bottom:.75rem"></div>
+      <button type="submit" class="btn btn-primary w-full btn-lg" id="reg-btn">สมัครสมาชิก</button>
+    </form>
+    <div class="divider mt-2 mb-1">มีบัญชีแล้ว?</div>
+    <a href="#login" class="btn btn-outline w-full" style="justify-content:center">เข้าสู่ระบบ</a>
+  </div>
+</div>
+
+<!-- ── PAGE: DASHBOARD ── -->
+<div id="page-dashboard" class="page">
+  <div class="container">
+    <div class="dashboard-header">
+      <div>
+        <h2 class="dashboard-title">คลังโปรเจกต์ 🎬</h2>
+        <p class="text-muted text-sm" id="dash-subtitle">วิดีโอสินค้าพร้อม AI Voice-Over</p>
+      </div>
+      <a href="#upload" class="btn btn-yellow btn-lg">+ สร้างโปรเจกต์ใหม่</a>
+    </div>
+
+    <div class="stats-bar" id="stats-bar">
+      <div class="stat-card">
+        <div class="stat-value" id="stat-total">—</div>
+        <div class="stat-label">โปรเจกต์ทั้งหมด</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-done">—</div>
+        <div class="stat-label">Export แล้ว</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="stat-quota">—</div>
+        <div class="stat-label">Quota ที่ใช้</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value text-yellow">PRO</div>
+        <div class="stat-label" id="stat-plan">แผนปัจจุบัน</div>
+      </div>
+    </div>
+
+    <div id="project-grid" class="project-grid">
+      <!-- Loaded by JS -->
+    </div>
+
+    <div id="projects-loading" class="text-center text-muted" style="padding:3rem">กำลังโหลด...</div>
+    <div id="projects-empty" class="empty-state hidden">
+      <div class="empty-icon">🎥</div>
+      <h3>ยังไม่มีโปรเจกต์</h3>
+      <p>เริ่มต้นด้วยการอัปโหลดวิดีโอสินค้าแรกของคุณ</p>
+      <a href="#upload" class="btn btn-primary mt-3">อัปโหลดวิดีโอ</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE: UPLOAD WIZARD ── -->
+<div id="page-upload" class="page">
+  <div class="wizard-wrap">
+    <div class="wizard-header">
+      <h2>สร้างโปรเจกต์ใหม่ ✨</h2>
+      <p>เพิ่ม AI Voice-Over ภาษาไทยให้วิดีโอสินค้าของคุณ</p>
+    </div>
+
+    <!-- Step progress bar -->
+    <div class="step-bar">
+      <div class="steps" id="step-bar"></div>
+    </div>
+
+    <div class="wizard-body">
+
+      <!-- ── Step 1: Upload ── -->
+      <div class="wizard-panel" id="panel-1">
+        <div class="card">
+          <h3 class="text-lg font-bold mb-2">อัปโหลดวิดีโอสินค้า</h3>
+          <p class="text-muted text-sm mb-2">รองรับ MP4, MOV, AVI, MKV (ขนาดสูงสุด 2 GB)</p>
+
+          <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+            <div id="dz-content">
+              <div class="drop-zone-icon">📹</div>
+              <h3>ลากไฟล์วาง หรือคลิกเพื่อเลือก</h3>
+              <p>MP4, MOV, AVI, MKV • สูงสุด 2 GB</p>
+            </div>
+          </div>
+          <input type="file" id="file-input" accept="video/*" style="display:none">
+
+          <div id="upload-progress-wrap" class="mt-2 hidden">
+            <div style="display:flex;justify-content:space-between;margin-bottom:.3rem">
+              <span class="text-sm" id="upload-filename">กำลังอัปโหลด...</span>
+              <span class="text-sm text-purple" id="upload-pct">0%</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar" id="upload-bar" style="width:0%"></div>
+            </div>
+            <p class="text-xs text-muted mt-1" id="upload-speed"></p>
+          </div>
+
+          <div id="upload-done" class="mt-2 hidden">
+            <div class="card" style="background:rgba(52,211,153,.05);border-color:rgba(52,211,153,.2)">
+              <div style="display:flex;align-items:center;gap:.75rem">
+                <span style="font-size:1.5rem">✅</span>
+                <div>
+                  <div class="font-bold" id="upload-done-name"></div>
+                  <div class="text-sm text-muted" id="upload-done-info"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wizard-footer">
+          <button class="btn btn-ghost" onclick="goHome()">← ยกเลิก</button>
+          <div class="wizard-footer-right">
+            <button class="btn btn-primary" id="btn-next-1" disabled onclick="nextStep()">
+              ถัดไป: วิเคราะห์ →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Step 2: Analyze ── -->
+      <div class="wizard-panel" id="panel-2">
+        <div class="card">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-lg font-bold">AI วิเคราะห์และสร้างสคริปต์</h3>
+            <button class="btn btn-outline btn-sm" onclick="runAnalyze()" id="btn-reanalyze">🔄 สร้างใหม่</button>
+          </div>
+
+          <div id="analyze-loading" class="job-card hidden">
+            <div class="job-spinner"></div>
+            <p class="font-bold">AI กำลังสร้างสคริปต์...</p>
+            <p class="text-muted text-sm mt-1">อาจใช้เวลา 5-15 วินาที</p>
+          </div>
+
+          <div id="analyze-result" class="hidden">
+            <div class="grid-2 mb-2" style="gap:1rem">
+              <div>
+                <div id="video-preview-2-wrap" class="video-preview-wrap hidden mb-1">
+                  <video id="video-preview-2" controls></video>
+                </div>
+                <table class="info-table">
+                  <tr><td>ชื่อไฟล์</td><td id="info-filename" class="font-bold truncate"></td></tr>
+                  <tr><td>ความยาว</td><td id="info-duration" class="text-green font-bold"></td></tr>
+                  <tr><td>ขนาดวิดีโอ</td><td id="info-resolution"></td></tr>
+                </table>
+              </div>
+              <div>
+                <div class="form-group" style="margin:0">
+                  <label>สคริปต์พากย์เสียง (แก้ไขได้)</label>
+                  <textarea class="input" id="script-text" rows="8" placeholder="กำลังสร้างสคริปต์..."></textarea>
+                  <p class="text-xs text-muted mt-1"><span id="script-chars">0</span> ตัวอักษร</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wizard-footer">
+          <button class="btn btn-ghost" onclick="prevStep()">← ย้อนกลับ</button>
+          <div class="wizard-footer-right">
+            <button class="btn btn-primary" id="btn-next-2" onclick="saveScriptAndNext()">
+              ถัดไป: เลือกเสียง →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Step 3: Choose Voice ── -->
+      <div class="wizard-panel" id="panel-3">
+        <div class="card">
+          <h3 class="text-lg font-bold mb-2">เลือกเสียงพากย์</h3>
+
+          <div id="voice-grid" class="grid-3 mb-3">
+            <!-- loaded by JS -->
+          </div>
+
+          <div class="form-group">
+            <label>ความเร็วการพูด: <span id="speed-label">ปกติ (+0%)</span></label>
+            <input type="range" class="speed-slider" id="speed-slider"
+                   min="-50" max="50" step="5" value="0"
+                   oninput="updateSpeedLabel(this.value)">
+            <div class="speed-labels">
+              <span>ช้ามาก (-50%)</span>
+              <span>ปกติ</span>
+              <span>เร็วมาก (+50%)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="wizard-footer">
+          <button class="btn btn-ghost" onclick="prevStep()">← ย้อนกลับ</button>
+          <div class="wizard-footer-right">
+            <button class="btn btn-primary" onclick="nextStep()" id="btn-next-3">ถัดไป: สร้างเสียง →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Step 4: TTS ── -->
+      <div class="wizard-panel" id="panel-4">
+        <div class="card">
+          <h3 class="text-lg font-bold mb-2">สร้างเสียงพากย์ด้วย AI</h3>
+
+          <div id="tts-idle">
+            <p class="text-muted text-sm mb-2">กดปุ่มด้านล่างเพื่อสร้างเสียงพากย์ด้วย edge-tts</p>
+            <div class="card" style="background:var(--bg2);margin-bottom:1rem">
+              <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+                <span>🎤 เสียง: <strong id="tts-voice-name">—</strong></span>
+                <span>⚡ ความเร็ว: <strong id="tts-voice-rate">—</strong></span>
+              </div>
+              <div class="text-muted text-sm mt-1" id="tts-script-preview"></div>
+            </div>
+            <button class="btn btn-yellow btn-lg w-full" onclick="runTTS()">🎙️ สร้างเสียงพากย์เลย</button>
+          </div>
+
+          <div id="tts-loading" class="job-card hidden">
+            <div class="job-spinner"></div>
+            <p class="font-bold">กำลังสร้างเสียงพากย์...</p>
+            <p class="text-muted text-sm mt-1">edge-tts กำลังประมวลผล อาจใช้เวลา 10-30 วินาที</p>
+          </div>
+
+          <div id="tts-done" class="hidden">
+            <div class="job-card" style="background:rgba(52,211,153,.05);border-color:rgba(52,211,153,.2)">
+              <div class="job-status-icon">✅</div>
+              <p class="font-bold text-green">สร้างเสียงพากย์สำเร็จ!</p>
+              <p class="text-muted text-sm mt-1 mb-2">ฟังตัวอย่างด้านล่าง</p>
+              <audio controls class="audio-player" id="audio-player"></audio>
+            </div>
+            <button class="btn btn-outline btn-sm mt-2" onclick="resetTTS()">🔄 สร้างใหม่</button>
+          </div>
+
+          <div id="tts-error" class="hidden mt-2">
+            <div class="card" style="background:rgba(248,113,113,.05);border-color:rgba(248,113,113,.2)">
+              <p class="text-red font-bold mb-1">⚠️ เกิดข้อผิดพลาด</p>
+              <p class="text-sm" id="tts-error-msg"></p>
+              <pre id="tts-error-detail" class="mt-1" style="max-height:120px;overflow:auto"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="wizard-footer">
+          <button class="btn btn-ghost" onclick="prevStep()">← ย้อนกลับ</button>
+          <div class="wizard-footer-right">
+            <button class="btn btn-primary" id="btn-next-4" disabled onclick="nextStep()">ถัดไป: ใส่เสียง →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Step 5: Merge ── -->
+      <div class="wizard-panel" id="panel-5">
+        <div class="card">
+          <h3 class="text-lg font-bold mb-2">ผสานเสียงเข้าวิดีโอ</h3>
+
+          <div id="merge-idle">
+            <p class="text-muted text-sm mb-2">FFmpeg จะผสานเสียงพากย์เข้ากับวิดีโอต้นฉบับ</p>
+            <div class="card" style="background:var(--bg2);margin-bottom:1rem">
+              <p class="text-sm">📹 วิดีโอ: <strong id="merge-video-name"></strong></p>
+              <p class="text-sm mt-1">🎵 เสียง: <strong id="merge-audio-name"></strong></p>
+            </div>
+            <button class="btn btn-yellow btn-lg w-full" onclick="runMerge()">🔀 ผสานเสียงเลย</button>
+          </div>
+
+          <div id="merge-loading" class="job-card hidden">
+            <div class="job-spinner"></div>
+            <p class="font-bold">FFmpeg กำลังผสานไฟล์...</p>
+            <p class="text-muted text-sm mt-1">อาจใช้เวลา 15-60 วินาที ขึ้นอยู่กับขนาดไฟล์</p>
+          </div>
+
+          <div id="merge-done" class="hidden">
+            <div class="job-card" style="background:rgba(52,211,153,.05);border-color:rgba(52,211,153,.2)">
+              <div class="job-status-icon">🎉</div>
+              <p class="font-bold text-green text-lg">ผสานสำเร็จ!</p>
+              <p class="text-muted text-sm mt-1 mb-2">วิดีโอพร้อม Export</p>
+              <div class="video-preview-wrap" style="max-width:500px;margin:0 auto">
+                <video id="merged-video-player" controls></video>
+              </div>
+            </div>
+            <button class="btn btn-outline btn-sm mt-2" onclick="resetMerge()">🔄 ผสานใหม่</button>
+          </div>
+
+          <div id="merge-error" class="hidden mt-2">
+            <div class="card" style="background:rgba(248,113,113,.05);border-color:rgba(248,113,113,.2)">
+              <p class="text-red font-bold mb-1">⚠️ เกิดข้อผิดพลาด</p>
+              <p class="text-sm" id="merge-error-msg"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="wizard-footer">
+          <button class="btn btn-ghost" onclick="prevStep()">← ย้อนกลับ</button>
+          <div class="wizard-footer-right">
+            <button class="btn btn-primary" id="btn-next-5" disabled onclick="nextStep()">ถัดไป: Export →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Step 6: Export ── -->
+      <div class="wizard-panel" id="panel-6">
+        <div class="card">
+          <h3 class="text-lg font-bold mb-1">Export สำหรับทุกแพลตฟอร์ม</h3>
+          <p class="text-muted text-sm mb-2">เลือกแพลตฟอร์มที่ต้องการ แล้วกด Export เลย</p>
+
+          <div class="platform-grid" id="platform-grid">
+            <!-- Loaded by JS -->
+          </div>
+
+          <div id="export-loading" class="job-card hidden mt-2">
+            <div class="job-spinner"></div>
+            <p class="font-bold">FFmpeg กำลัง Export...</p>
+            <p class="text-muted text-sm mt-1" id="export-progress-text">กรุณารอสักครู่...</p>
+          </div>
+
+          <div id="export-results" class="hidden mt-2">
+            <!-- filled by JS -->
+          </div>
+        </div>
+
+        <div class="wizard-footer">
+          <button class="btn btn-ghost" onclick="prevStep()">← ย้อนกลับ</button>
+          <div class="wizard-footer-right">
+            <button class="btn btn-outline" onclick="goHome()">📂 ไปที่คลัง</button>
+            <button class="btn btn-yellow btn-lg" id="btn-export" onclick="runExport()">
+              🚀 Export เลย
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- wizard-body -->
+  </div><!-- wizard-wrap -->
+</div><!-- page-upload -->
+
+<!-- ── PAGE: PROJECT DETAIL ── -->
+<div id="page-project" class="page">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap">
+      <button class="btn btn-ghost btn-sm" onclick="goHome()">← คลัง</button>
+      <h2 class="text-xl font-bold" id="detail-title">โปรเจกต์</h2>
+      <span class="status-badge" id="detail-status-badge"></span>
+      <div style="margin-left:auto;display:flex;gap:.5rem">
+        <button class="btn btn-outline btn-sm" onclick="openProject(currentProjectId)">🔄 รีเฟรช</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmDeleteProject()">🗑 ลบ</button>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <!-- Left: video / audio -->
+      <div>
+        <div class="detail-section">
+          <h3>วิดีโอ</h3>
+          <div id="detail-video-wrap" class="video-preview-wrap mb-1">
+            <video id="detail-video" controls></video>
+          </div>
+          <table class="info-table">
+            <tr><td>ชื่อไฟล์</td><td id="d-filename" class="truncate"></td></tr>
+            <tr><td>ความยาว</td><td id="d-duration"></td></tr>
+            <tr><td>ขนาด</td><td id="d-resolution"></td></tr>
+            <tr><td>สร้างเมื่อ</td><td id="d-created"></td></tr>
+          </table>
+        </div>
+
+        <div class="detail-section" id="d-audio-section" style="display:none">
+          <h3>เสียงพากย์</h3>
+          <audio controls class="audio-player" id="d-audio" style="width:100%"></audio>
+          <p class="text-xs text-muted mt-1" id="d-voice-info"></p>
+        </div>
+      </div>
+
+      <!-- Right: script / actions -->
+      <div>
+        <div class="detail-section">
+          <h3>สคริปต์</h3>
+          <div id="d-script-view">
+            <p class="text-muted text-sm" id="d-script-text" style="white-space:pre-wrap;line-height:1.8;background:var(--bg2);padding:1rem;border-radius:8px;"></p>
+            <button class="btn btn-outline btn-sm mt-1" onclick="editScript()">✏️ แก้ไขสคริปต์</button>
+          </div>
+          <div id="d-script-edit" style="display:none">
+            <textarea class="input" id="d-script-input" rows="6"></textarea>
+            <div style="display:flex;gap:.5rem;margin-top:.5rem">
+              <button class="btn btn-primary btn-sm" onclick="saveScriptDetail()">บันทึก</button>
+              <button class="btn btn-ghost btn-sm" onclick="cancelEditScript()">ยกเลิก</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-section">
+          <h3>Actions</h3>
+          <div style="display:flex;flex-direction:column;gap:.75rem">
+            <button class="btn btn-outline" id="d-btn-analyze" onclick="detailAnalyze()">🤖 สร้างสคริปต์ใหม่</button>
+            <button class="btn btn-outline" id="d-btn-tts" onclick="goToTTS()">🎙️ ไปที่ขั้นตอน TTS</button>
+            <button class="btn btn-outline" id="d-btn-merge" onclick="goToMerge()">🔀 ไปที่ผสานเสียง</button>
+            <button class="btn btn-yellow" id="d-btn-export" onclick="goToExport()">🚀 Export วิดีโอ</button>
+          </div>
+        </div>
+
+        <div class="detail-section" id="d-exports-section">
+          <h3>ไฟล์ที่ Export แล้ว</h3>
+          <div id="d-exports-list">
+            <p class="text-muted text-sm">ยังไม่มี export</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- #app -->
+
+<!-- ══════════════════════════════ MODALS ══════════════════════════════ -->
+<div id="modal-confirm" class="modal-overlay hidden">
+  <div class="modal">
+    <h3 id="modal-title">ยืนยัน</h3>
+    <p id="modal-msg" class="text-muted text-sm"></p>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">ยกเลิก</button>
+      <button class="btn btn-danger" id="modal-confirm-btn">ยืนยัน</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ TOAST ══════════════════════════════ -->
+<div id="toast-wrap"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  CONFIG
+// ═══════════════════════════════════════════════════════════
+const API = 'http://localhost/ai-voice/api';
+const OPTS = { credentials: 'include' };
+
+// ═══════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════
+let currentUser = null;
+let currentProjectId = null;
+let wizardStep = 1;
+
+// Wizard state
+const W = {
+  projectId: null,
+  videoUrl:  null,
+  audioUrl:  null,
+  mergedUrl: null,
+  voiceId:   'th-TH-AcharaNeural',
+  voiceRate: '+0%',
+  voices:    [],
+};
+
+// ═══════════════════════════════════════════════════════════
+//  ROUTER
+// ═══════════════════════════════════════════════════════════
+const pages = ['login','register','dashboard','upload','project'];
+
+function route() {
+  const hash = location.hash.replace('#','') || 'login';
+  const [page, ...qs] = hash.split('?');
+  const query = Object.fromEntries(new URLSearchParams(qs.join('?')));
+
+  // Guard: must be logged in for protected pages
+  const protected_ = ['dashboard','upload','project'];
+  if (protected_.includes(page) && !currentUser) {
+    location.hash = '#login';
+    return;
+  }
+  if ((page === 'login' || page === 'register') && currentUser) {
+    location.hash = '#dashboard';
+    return;
+  }
+
+  pages.forEach(p => {
+    const el = document.getElementById('page-' + p);
+    if (el) el.classList.toggle('active', p === page);
+  });
+
+  // Nav visibility
+  document.getElementById('navbar').classList.toggle('hidden', !currentUser);
+
+  // Update active nav link
+  document.querySelectorAll('[data-nav]').forEach(el => {
+    el.classList.toggle('active', el.dataset.nav === page);
+  });
+
+  if (page === 'dashboard')  loadDashboard();
+  if (page === 'upload')     initWizard();
+  if (page === 'project')    openProject(parseInt(query.id));
+}
+
+window.addEventListener('hashchange', route);
+
+// ═══════════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════════
+(async function init() {
+  try {
+    const r = await apiFetch('auth.php?action=me');
+    if (r.success) {
+      currentUser = r.data;
+      updateNavUser();
+    }
+  } catch(e) {}
+  route();
+})();
+
+function updateNavUser() {
+  if (!currentUser) return;
+  const av = document.getElementById('nav-avatar');
+  if (av) av.textContent = (currentUser.name || '?').charAt(0).toUpperCase();
+  const q = document.getElementById('nav-quota');
+  if (q) q.textContent = `${currentUser.quota_used}/${currentUser.quota_limit} quota`;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  API HELPERS
+// ═══════════════════════════════════════════════════════════
+async function apiFetch(endpoint, opts = {}) {
+  const resp = await fetch(API + '/' + endpoint, { ...OPTS, ...opts });
+  const text = await resp.text();
+  try { return JSON.parse(text); }
+  catch(e) { return { success: false, message: 'Invalid server response: ' + text.substring(0,200) }; }
+}
+
+async function apiPost(endpoint, data = {}) {
+  return apiFetch(endpoint, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+//  AUTH
+// ═══════════════════════════════════════════════════════════
+document.getElementById('login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('login-btn');
+  const errEl = document.getElementById('login-error');
+  btn.disabled = true;
+  document.getElementById('login-btn-text').textContent = 'กำลังเข้าสู่ระบบ...';
+  errEl.classList.add('hidden');
+
+  const r = await apiPost('auth.php?action=login', {
+    email:    document.getElementById('login-email').value,
+    password: document.getElementById('login-pass').value,
+  });
+
+  btn.disabled = false;
+  document.getElementById('login-btn-text').textContent = 'เข้าสู่ระบบ';
+
+  if (r.success) {
+    currentUser = r.data;
+    updateNavUser();
+    toast('success', 'ยินดีต้อนรับ', 'เข้าสู่ระบบสำเร็จ');
+    location.hash = '#dashboard';
+  } else {
+    errEl.textContent = r.message || 'เข้าสู่ระบบไม่สำเร็จ';
+    errEl.classList.remove('hidden');
+  }
+});
+
+document.getElementById('reg-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('reg-btn');
+  const errEl = document.getElementById('reg-error');
+  btn.disabled = true;
+  btn.textContent = 'กำลังสมัคร...';
+  errEl.classList.add('hidden');
+
+  const r = await apiPost('auth.php?action=register', {
+    name:      document.getElementById('reg-name').value,
+    shop_name: document.getElementById('reg-shop').value,
+    email:     document.getElementById('reg-email').value,
+    password:  document.getElementById('reg-pass').value,
+  });
+
+  btn.disabled = false;
+  btn.textContent = 'สมัครสมาชิก';
+
+  if (r.success) {
+    currentUser = r.data;
+    updateNavUser();
+    toast('success', 'สมัครสมาชิกสำเร็จ', 'ยินดีต้อนรับสู่ HyperShorts!');
+    location.hash = '#dashboard';
+  } else {
+    errEl.textContent = r.message || 'สมัครไม่สำเร็จ';
+    errEl.classList.remove('hidden');
+  }
+});
+
+async function logout() {
+  await apiPost('auth.php?action=logout');
+  currentUser = null;
+  location.hash = '#login';
+}
+
+// ═══════════════════════════════════════════════════════════
+//  DASHBOARD
+// ═══════════════════════════════════════════════════════════
+async function loadDashboard() {
+  const grid    = document.getElementById('project-grid');
+  const loading = document.getElementById('projects-loading');
+  const empty   = document.getElementById('projects-empty');
+
+  loading.classList.remove('hidden');
+  grid.innerHTML = '';
+  empty.classList.add('hidden');
+
+  const r = await apiFetch('projects.php');
+  loading.classList.add('hidden');
+
+  if (!r.success) { toast('error', 'ข้อผิดพลาด', r.message); return; }
+
+  const { projects, total } = r.data;
+
+  // Update stats
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-done').textContent  = projects.filter(p => p.status === 'exported').length;
+  if (currentUser) {
+    document.getElementById('stat-quota').textContent = `${currentUser.quota_used}/${currentUser.quota_limit}`;
+    document.getElementById('stat-plan').textContent  = 'แผน ' + (currentUser.plan || '').toUpperCase();
+  }
+
+  if (!projects.length) {
+    empty.classList.remove('hidden');
+    return;
+  }
+
+  grid.innerHTML = projects.map(p => `
+    <div class="project-card" onclick="location.hash='#project?id=${p.id}'">
+      <div class="project-thumb">
+        ${p.thumbnail_url
+          ? `<img src="${p.thumbnail_url}" alt="${esc(p.title)}" loading="lazy">`
+          : `<div class="project-thumb-placeholder">🎬</div>`}
+      </div>
+      <div class="project-info">
+        <div class="project-title truncate">${esc(p.title)}</div>
+        <div class="project-meta">
+          <span class="status-badge status-${p.status}">${statusLabel(p.status)}</span>
+          <span class="text-xs text-muted">${fmtDate(p.created_at)}</span>
+        </div>
+        ${p.video_duration ? `<div class="text-xs text-muted mt-1">⏱ ${fmtDur(p.video_duration)}</div>` : ''}
+        ${p.export_count > 0 ? `<div class="text-xs text-green mt-1">✅ Export แล้ว ${p.export_count} รายการ</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  WIZARD SETUP
+// ═══════════════════════════════════════════════════════════
+const STEPS = [
+  { label: 'อัปโหลด', icon: '📹' },
+  { label: 'วิเคราะห์', icon: '🤖' },
+  { label: 'เลือกเสียง', icon: '🎤' },
+  { label: 'สร้างเสียง', icon: '🎙️' },
+  { label: 'ใส่เสียง', icon: '🔀' },
+  { label: 'Export', icon: '🚀' },
+];
+
+function buildStepBar() {
+  const bar = document.getElementById('step-bar');
+  let html = '';
+  STEPS.forEach((s, i) => {
+    const n = i + 1;
+    html += `<div class="step-item">
+      <div class="step-dot" id="sdot-${n}">${n}</div>
+      <div class="step-label" id="slabel-${n}">${s.icon} ${s.label}</div>
+    </div>`;
+    if (i < STEPS.length - 1) {
+      html += `<div class="step-line" id="sline-${n}"></div>`;
+    }
+  });
+  bar.innerHTML = html;
+}
+
+function updateStepBar(step) {
+  for (let i = 1; i <= STEPS.length; i++) {
+    const dot   = document.getElementById('sdot-' + i);
+    const label = document.getElementById('slabel-' + i);
+    const line  = document.getElementById('sline-' + i);
+    dot.classList.remove('active','done');
+    label.classList.remove('active');
+    if (line) line.classList.remove('active','done');
+
+    if (i < step) {
+      dot.innerHTML = '✓';
+      dot.classList.add('done');
+      if (line) line.classList.add('done');
+    } else if (i === step) {
+      dot.innerHTML = i;
+      dot.classList.add('active');
+      label.classList.add('active');
+    } else {
+      dot.innerHTML = i;
+    }
+  }
+}
+
+function initWizard() {
+  // Reset wizard state only if no active project
+  if (!W.projectId) {
+    resetWizard();
+  }
+  buildStepBar();
+  goToWizardStep(wizardStep);
+  loadVoices();
+}
+
+function resetWizard() {
+  wizardStep = 1;
+  Object.assign(W, {
+    projectId: null, videoUrl: null, audioUrl: null, mergedUrl: null,
+    voiceId: 'th-TH-AcharaNeural', voiceRate: '+0%',
+  });
+  // Reset upload UI
+  document.getElementById('drop-zone').classList.remove('hidden');
+  document.getElementById('upload-progress-wrap').classList.add('hidden');
+  document.getElementById('upload-done').classList.add('hidden');
+  document.getElementById('btn-next-1').disabled = true;
+  document.getElementById('file-input').value = '';
+  // Reset analyze
+  document.getElementById('analyze-loading').classList.add('hidden');
+  document.getElementById('analyze-result').classList.add('hidden');
+  // Reset TTS
+  resetTTS();
+  // Reset merge
+  resetMerge();
+  // Reset export
+  document.getElementById('export-results').classList.add('hidden');
+  document.getElementById('export-loading').classList.add('hidden');
+  renderPlatforms();
+}
+
+function goToWizardStep(n) {
+  wizardStep = n;
+  for (let i = 1; i <= STEPS.length; i++) {
+    const panel = document.getElementById('panel-' + i);
+    if (panel) panel.classList.toggle('active', i === n);
+  }
+  updateStepBar(n);
+
+  // Trigger actions on step enter
+  if (n === 2 && W.projectId) {
+    // Only auto-analyze if no script yet
+    const scriptVal = document.getElementById('script-text').value.trim();
+    if (!scriptVal) {
+      runAnalyze();
+    } else {
+      // Show existing results
+      document.getElementById('analyze-result').classList.remove('hidden');
+      document.getElementById('analyze-loading').classList.add('hidden');
+    }
+  }
+  if (n === 3) {
+    renderVoices();
+  }
+  if (n === 4) {
+    updateTTSPreview();
+  }
+  if (n === 5) {
+    updateMergePreview();
+  }
+  if (n === 6) {
+    renderPlatforms();
+  }
+}
+
+function nextStep() {
+  if (wizardStep < STEPS.length) goToWizardStep(wizardStep + 1);
+}
+function prevStep() {
+  if (wizardStep > 1) goToWizardStep(wizardStep - 1);
+}
+function goHome() {
+  W.projectId = null;
+  location.hash = '#dashboard';
+}
+
+// ═══════════════════════════════════════════════════════════
+//  STEP 1: UPLOAD
+// ═══════════════════════════════════════════════════════════
+const dropZone = document.getElementById('drop-zone');
+const fileInput = document.getElementById('file-input');
+
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('dragover');
+  const file = e.dataTransfer.files[0];
+  if (file) handleFile(file);
+});
+fileInput.addEventListener('change', () => {
+  if (fileInput.files[0]) handleFile(fileInput.files[0]);
+});
+
+function handleFile(file) {
+  const maxSize = 2 * 1024 * 1024 * 1024;
+  if (file.size > maxSize) {
+    toast('error', 'ไฟล์ใหญ่เกินไป', 'ขนาดสูงสุด 2 GB');
+    return;
+  }
+  if (!file.type.startsWith('video/') && !file.name.match(/\.(mp4|mov|avi|mkv|webm|m4v)$/i)) {
+    toast('error', 'ไฟล์ไม่ถูกต้อง', 'กรุณาเลือกไฟล์วิดีโอ');
+    return;
+  }
+  uploadFile(file);
+}
+
+function uploadFile(file) {
+  const progWrap = document.getElementById('upload-progress-wrap');
+  const bar      = document.getElementById('upload-bar');
+  const pct      = document.getElementById('upload-pct');
+  const fname    = document.getElementById('upload-filename');
+  const speed    = document.getElementById('upload-speed');
+  const doneDiv  = document.getElementById('upload-done');
+
+  dropZone.classList.add('hidden');
+  progWrap.classList.remove('hidden');
+  fname.textContent = file.name;
+
+  const fd = new FormData();
+  fd.append('video', file);
+
+  const xhr = new XMLHttpRequest();
+  const t0  = Date.now();
+
+  xhr.upload.onprogress = e => {
+    if (!e.lengthComputable) return;
+    const p = Math.round(e.loaded / e.total * 100);
+    bar.style.width = p + '%';
+    pct.textContent = p + '%';
+    const elapsed = (Date.now() - t0) / 1000;
+    const bps = e.loaded / elapsed;
+    speed.textContent = `${fmtBytes(e.loaded)} / ${fmtBytes(e.total)} • ${fmtBytes(bps)}/s`;
+  };
+
+  xhr.onload = () => {
+    let r;
+    try { r = JSON.parse(xhr.responseText); } catch(e) { r = { success: false, message: 'Server error' }; }
+    if (r.success) {
+      W.projectId = r.data.project_id;
+      W.videoUrl  = r.data.video_url;
+      progWrap.classList.add('hidden');
+      doneDiv.classList.remove('hidden');
+      document.getElementById('upload-done-name').textContent = r.data.original_name;
+      document.getElementById('upload-done-info').textContent =
+        `${fmtDur(r.data.duration)} • ${r.data.width}×${r.data.height} • ${fmtBytes(file.size)}`;
+      document.getElementById('btn-next-1').disabled = false;
+      toast('success', 'อัปโหลดสำเร็จ!', r.data.original_name);
+    } else {
+      progWrap.classList.add('hidden');
+      dropZone.classList.remove('hidden');
+      toast('error', 'อัปโหลดล้มเหลว', r.message || 'ลองใหม่อีกครั้ง');
+    }
+  };
+
+  xhr.onerror = () => {
+    progWrap.classList.add('hidden');
+    dropZone.classList.remove('hidden');
+    toast('error', 'Network error', 'ตรวจสอบว่า MAMP กำลังทำงานอยู่');
+  };
+
+  xhr.open('POST', API + '/upload.php');
+  xhr.withCredentials = true;
+  xhr.send(fd);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  STEP 2: ANALYZE
+// ═══════════════════════════════════════════════════════════
+async function runAnalyze() {
+  if (!W.projectId) return;
+  const loadingEl = document.getElementById('analyze-loading');
+  const resultEl  = document.getElementById('analyze-result');
+  loadingEl.classList.remove('hidden');
+  resultEl.classList.add('hidden');
+
+  const r = await apiPost('analyze.php', { project_id: W.projectId });
+  loadingEl.classList.add('hidden');
+
+  if (!r.success) {
+    toast('error', 'วิเคราะห์ล้มเหลว', r.message);
+    return;
+  }
+
+  const d = r.data;
+  resultEl.classList.remove('hidden');
+
+  document.getElementById('info-filename').textContent  = d.video_info.filename || '—';
+  document.getElementById('info-duration').textContent  = fmtDur(d.video_info.duration);
+  document.getElementById('info-resolution').textContent = d.video_info.width
+    ? `${d.video_info.width}×${d.video_info.height}`
+    : '—';
+
+  const scriptEl = document.getElementById('script-text');
+  scriptEl.value = d.script || '';
+  updateScriptCount();
+
+  // Video preview
+  if (W.videoUrl) {
+    const vw = document.getElementById('video-preview-2-wrap');
+    const vp = document.getElementById('video-preview-2');
+    vw.classList.remove('hidden');
+    vp.src = W.videoUrl;
+  }
+}
+
+document.getElementById('script-text').addEventListener('input', updateScriptCount);
+function updateScriptCount() {
+  const t = document.getElementById('script-text').value;
+  document.getElementById('script-chars').textContent = t.length;
+}
+
+async function saveScriptAndNext() {
+  const script = document.getElementById('script-text').value.trim();
+  if (!script) { toast('warn', 'กรุณาใส่สคริปต์', 'สคริปต์ต้องไม่ว่างเปล่า'); return; }
+  if (W.projectId) {
+    await apiPost('projects.php?action=update', { project_id: W.projectId, script });
+  }
+  nextStep();
+}
+
+// ═══════════════════════════════════════════════════════════
+//  STEP 3: VOICES
+// ═══════════════════════════════════════════════════════════
+async function loadVoices() {
+  if (W.voices.length) return;
+  const r = await apiFetch('voices.php');
+  if (r.success) W.voices = r.data;
+}
+
+function renderVoices() {
+  const grid = document.getElementById('voice-grid');
+  if (!W.voices.length) {
+    grid.innerHTML = '<p class="text-muted text-sm">กำลังโหลดรายชื่อเสียง...</p>';
+    loadVoices().then(renderVoices);
+    return;
+  }
+  grid.innerHTML = W.voices.map(v => `
+    <div class="voice-card ${v.id === W.voiceId ? 'selected' : ''}"
+         onclick="selectVoice('${v.id}', this)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div class="voice-name">${v.name}</div>
+        <span class="voice-gender-badge ${v.gender === 'หญิง' ? 'badge-f' : 'badge-m'}">${v.gender}</span>
+      </div>
+      <div class="voice-meta">${v.tone}</div>
+      <div class="voice-meta text-xs mt-1">${v.description}</div>
+      <div class="text-xs text-muted mt-1">อายุ ${v.age} ปี</div>
+    </div>
+  `).join('');
+}
+
+function selectVoice(id, el) {
+  W.voiceId = id;
+  document.querySelectorAll('.voice-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function updateSpeedLabel(v) {
+  const n = parseInt(v);
+  let label;
+  if (n === 0) label = 'ปกติ (+0%)';
+  else if (n > 0) label = `เร็วขึ้น (+${n}%)`;
+  else label = `ช้าลง (${n}%)`;
+  document.getElementById('speed-label').textContent = label;
+  W.voiceRate = (n >= 0 ? '+' : '') + n + '%';
+}
+
+// ═══════════════════════════════════════════════════════════
+//  STEP 4: TTS
+// ═══════════════════════════════════════════════════════════
+function updateTTSPreview() {
+  const voice = W.voices.find(v => v.id === W.voiceId);
+  document.getElementById('tts-voice-name').textContent = voice ? voice.name : W.voiceId;
+  document.getElementById('tts-voice-rate').textContent = W.voiceRate;
+  const script = document.getElementById('script-text').value.trim();
+  const preview = script.length > 80 ? script.substring(0,80) + '...' : script;
+  document.getElementById('tts-script-preview').textContent = preview;
+}
+
+async function runTTS() {
+  const script = document.getElementById('script-text').value.trim();
+  if (!script) { toast('warn', 'กรุณาใส่สคริปต์', 'กลับไปแก้ไขสคริปต์ก่อน'); return; }
+
+  // Save voice settings first
+  if (W.projectId) {
+    await apiPost('projects.php?action=update', {
+      project_id: W.projectId,
+      script,
+      voice_id:   W.voiceId,
+      voice_rate: W.voiceRate,
+    });
+  }
+
+  document.getElementById('tts-idle').classList.add('hidden');
+  document.getElementById('tts-loading').classList.remove('hidden');
+  document.getElementById('tts-done').classList.add('hidden');
+  document.getElementById('tts-error').classList.add('hidden');
+
+  const r = await apiPost('tts.php', {
+    project_id: W.projectId,
+    voice_id:   W.voiceId,
+    rate:       W.voiceRate,
+  });
+
+  document.getElementById('tts-loading').classList.add('hidden');
+
+  if (r.success) {
+    W.audioUrl = r.data.audio_url;
+    document.getElementById('tts-done').classList.remove('hidden');
+    document.getElementById('audio-player').src = W.audioUrl;
+    document.getElementById('btn-next-4').disabled = false;
+    toast('success', 'สร้างเสียงสำเร็จ!', 'ฟังตัวอย่างได้เลย');
+  } else {
+    document.getElementById('tts-error').classList.remove('hidden');
+    document.getElementById('tts-idle').classList.remove('hidden');
+    document.getElementById('tts-error-msg').textContent = r.message || 'เกิดข้อผิดพลาด';
+    const detail = r.data?.raw_error || r.data?.install_cmd || '';
+    document.getElementById('tts-error-detail').textContent = detail;
+    if (r.data?.install_cmd) {
+      toast('error', 'edge-tts ไม่ได้ติดตั้ง', 'รัน: ' + r.data.install_cmd);
+    } else {
+      toast('error', 'TTS ล้มเหลว', r.message);
+    }
+  }
+}
+
+function resetTTS() {
+  document.getElementById('tts-idle').classList.remove('hidden');
+  document.getElementById('tts-loading').classList.add('hidden');
+  document.getElementById('tts-done').classList.add('hidden');
+  document.getElementById('tts-error').classList.add('hidden');
+  document.getElementById('btn-next-4').disabled = true;
+  W.audioUrl = null;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  STEP 5: MERGE
+// ═══════════════════════════════════════════════════════════
+function updateMergePreview() {
+  const vname = document.getElementById('upload-done-name').textContent || 'วิดีโอ';
+  document.getElementById('merge-video-name').textContent = vname;
+  document.getElementById('merge-audio-name').textContent = W.audioUrl
+    ? 'เสียงพากย์ที่สร้างแล้ว ✅'
+    : 'ยังไม่มีเสียง — กลับไปสร้างเสียงก่อน';
+}
+
+async function runMerge() {
+  document.getElementById('merge-idle').classList.add('hidden');
+  document.getElementById('merge-loading').classList.remove('hidden');
+  document.getElementById('merge-done').classList.add('hidden');
+  document.getElementById('merge-error').classList.add('hidden');
+
+  const r = await apiPost('merge.php', { project_id: W.projectId });
+  document.getElementById('merge-loading').classList.add('hidden');
+
+  if (r.success) {
+    W.mergedUrl = r.data.merged_url;
+    document.getElementById('merge-done').classList.remove('hidden');
+    document.getElementById('merged-video-player').src = W.mergedUrl;
+    document.getElementById('btn-next-5').disabled = false;
+    toast('success', 'ผสานสำเร็จ!', 'วิดีโอพร้อม Export แล้ว');
+  } else {
+    document.getElementById('merge-error').classList.remove('hidden');
+    document.getElementById('merge-idle').classList.remove('hidden');
+    document.getElementById('merge-error-msg').textContent = r.message || 'เกิดข้อผิดพลาด';
+    if (r.message && r.message.includes('FFmpeg')) {
+      toast('error', 'FFmpeg ไม่พบ', 'ติดตั้ง FFmpeg แล้วเพิ่ม PATH');
+    } else {
+      toast('error', 'Merge ล้มเหลว', r.message);
+    }
+  }
+}
+
+function resetMerge() {
+  document.getElementById('merge-idle').classList.remove('hidden');
+  document.getElementById('merge-loading').classList.add('hidden');
+  document.getElementById('merge-done').classList.add('hidden');
+  document.getElementById('merge-error').classList.add('hidden');
+  document.getElementById('btn-next-5').disabled = true;
+  W.mergedUrl = null;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  STEP 6: EXPORT
+// ═══════════════════════════════════════════════════════════
+const PLATFORMS = [
+  { id:'tiktok',   label:'TikTok',           icon:'🎵', size:'1080×1920 (9:16)', color:'#010101' },
+  { id:'reels',    label:'Instagram Reels',  icon:'📸', size:'1080×1920 (9:16)', color:'#c13584' },
+  { id:'ytshorts', label:'YouTube Shorts',   icon:'▶️', size:'1080×1920 (9:16)', color:'#ff0000' },
+  { id:'youtube',  label:'YouTube',          icon:'🎬', size:'1920×1080 (16:9)', color:'#ff0000' },
+  { id:'square',   label:'Square / FB Post', icon:'⬛', size:'1080×1080 (1:1)',  color:'#1877f2' },
+  { id:'fbfeed',   label:'Facebook Feed',    icon:'👍', size:'1080×1350 (4:5)',  color:'#1877f2' },
+];
+
+let selectedPlatforms = new Set(['tiktok','reels','ytshorts']);
+let exportResults = {};
+
+function renderPlatforms() {
+  const grid = document.getElementById('platform-grid');
+  grid.innerHTML = PLATFORMS.map(p => {
+    const isDone = exportResults[p.id];
+    return `
+      <div class="platform-card ${selectedPlatforms.has(p.id) ? 'selected' : ''} ${isDone ? 'done' : ''}"
+           id="plat-${p.id}" onclick="togglePlatform('${p.id}', this)">
+        <div class="platform-icon">${p.icon}</div>
+        <div class="platform-name">${p.label}</div>
+        <div class="platform-size">${p.size}</div>
+        ${isDone ? `<a class="platform-dl" href="${isDone.download_url}" target="_blank">⬇️ ดาวน์โหลด</a>` : ''}
+      </div>`;
+  }).join('');
+}
+
+function togglePlatform(id, el) {
+  if (exportResults[id]) return; // already exported
+  if (selectedPlatforms.has(id)) selectedPlatforms.delete(id);
+  else selectedPlatforms.add(id);
+  el.classList.toggle('selected', selectedPlatforms.has(id));
+}
+
+async function runExport() {
+  if (!selectedPlatforms.size) {
+    toast('warn', 'เลือกแพลตฟอร์ม', 'กรุณาเลือกอย่างน้อย 1 แพลตฟอร์ม');
+    return;
+  }
+
+  const btn = document.getElementById('btn-export');
+  btn.disabled = true;
+  document.getElementById('export-loading').classList.remove('hidden');
+  document.getElementById('export-results').classList.add('hidden');
+  document.getElementById('export-progress-text').textContent =
+    `กำลัง export ${selectedPlatforms.size} แพลตฟอร์ม...`;
+
+  const r = await apiPost('export.php', {
+    project_id: W.projectId,
+    platforms:  [...selectedPlatforms],
+  });
+
+  btn.disabled = false;
+  document.getElementById('export-loading').classList.add('hidden');
+
+  if (!r.success && !r.data) {
+    toast('error', 'Export ล้มเหลว', r.message);
+    return;
+  }
+
+  const exports = r.data?.exports || [];
+  exports.forEach(e => {
+    if (e.status === 'done') exportResults[e.platform] = e;
+  });
+
+  renderPlatforms();
+
+  // Show results
+  const resultsEl = document.getElementById('export-results');
+  resultsEl.classList.remove('hidden');
+  const done  = exports.filter(e => e.status === 'done');
+  const failed = exports.filter(e => e.status === 'failed');
+
+  resultsEl.innerHTML = `
+    <div style="margin-bottom:.75rem">
+      <span class="text-green font-bold">✅ สำเร็จ ${done.length} รายการ</span>
+      ${failed.length ? `<span class="text-red ml-2">❌ ล้มเหลว ${failed.length} รายการ</span>` : ''}
+    </div>
+    ${done.map(e => `
+      <div class="card card-sm" style="margin-bottom:.5rem;display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <span class="font-bold">${PLATFORMS.find(p=>p.id===e.platform)?.label || e.platform}</span>
+          <span class="text-muted text-xs ml-1">${e.width}×${e.height} • ${fmtBytes(e.file_size)}</span>
+        </div>
+        <a href="${e.download_url}" target="_blank" class="btn btn-yellow btn-sm">⬇️ ดาวน์โหลด</a>
+      </div>
+    `).join('')}
+    ${failed.map(e => `
+      <div class="card card-sm" style="margin-bottom:.5rem;background:rgba(248,113,113,.05)">
+        <span class="text-red">${PLATFORMS.find(p=>p.id===e.platform)?.label || e.platform}: ${e.error || 'ล้มเหลว'}</span>
+      </div>
+    `).join('')}
+  `;
+
+  if (done.length) {
+    toast('success', `Export สำเร็จ ${done.length} รายการ!`, 'คลิกดาวน์โหลดได้เลย');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+//  PROJECT DETAIL
+// ═══════════════════════════════════════════════════════════
+async function openProject(id) {
+  if (!id) { location.hash = '#dashboard'; return; }
+  currentProjectId = id;
+
+  const r = await apiFetch(`projects.php?id=${id}`);
+  if (!r.success) { toast('error', 'ไม่พบโปรเจกต์', r.message); return; }
+  const p = r.data;
+
+  document.getElementById('detail-title').textContent = p.title;
+  const sb = document.getElementById('detail-status-badge');
+  sb.textContent = statusLabel(p.status);
+  sb.className = 'status-badge status-' + p.status;
+
+  // Video
+  const dv = document.getElementById('detail-video');
+  dv.src = p.merged_url || p.video_url || '';
+
+  document.getElementById('d-filename').textContent   = p.original_name || '—';
+  document.getElementById('d-duration').textContent   = fmtDur(p.video_duration);
+  document.getElementById('d-resolution').textContent = p.video_width ? `${p.video_width}×${p.video_height}` : '—';
+  document.getElementById('d-created').textContent    = fmtDate(p.created_at);
+
+  // Audio
+  const audioSec = document.getElementById('d-audio-section');
+  if (p.audio_url) {
+    audioSec.style.display = 'block';
+    document.getElementById('d-audio').src = p.audio_url;
+    const v = W.voices.find(v => v.id === p.voice_id);
+    document.getElementById('d-voice-info').textContent =
+      `เสียง: ${v ? v.name : p.voice_id} • ความเร็ว: ${p.voice_rate}`;
+  } else {
+    audioSec.style.display = 'none';
+  }
+
+  // Script
+  document.getElementById('d-script-text').textContent  = p.script || 'ยังไม่มีสคริปต์';
+  document.getElementById('d-script-input').value       = p.script || '';
+
+  // Exports
+  const exportList = document.getElementById('d-exports-list');
+  if (p.exports && p.exports.length) {
+    exportList.innerHTML = p.exports.map(e => `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem">
+        <div>
+          <span class="font-bold text-sm">${PLATFORMS.find(pl=>pl.id===e.platform)?.label || e.platform}</span>
+          <span class="text-xs text-muted ml-1">${e.width}×${e.height}</span>
+          <span class="status-badge status-${e.status} ml-1">${e.status}</span>
+        </div>
+        ${e.download_url && e.status==='done'
+          ? `<a href="${e.download_url}" target="_blank" class="btn btn-yellow btn-sm">⬇️</a>`
+          : ''}
+      </div>
+    `).join('');
+  } else {
+    exportList.innerHTML = '<p class="text-muted text-sm">ยังไม่มี export</p>';
+  }
+}
+
+function editScript() {
+  document.getElementById('d-script-view').style.display = 'none';
+  document.getElementById('d-script-edit').style.display = 'block';
+}
+function cancelEditScript() {
+  document.getElementById('d-script-view').style.display = 'block';
+  document.getElementById('d-script-edit').style.display = 'none';
+}
+async function saveScriptDetail() {
+  const script = document.getElementById('d-script-input').value.trim();
+  const r = await apiPost('projects.php?action=update', {
+    project_id: currentProjectId, script
+  });
+  if (r.success) {
+    document.getElementById('d-script-text').textContent = script;
+    cancelEditScript();
+    toast('success', 'บันทึกสำเร็จ');
+  } else {
+    toast('error', 'บันทึกล้มเหลว', r.message);
+  }
+}
+
+async function detailAnalyze() {
+  const r = await apiPost('analyze.php', { project_id: currentProjectId });
+  if (r.success) {
+    document.getElementById('d-script-text').textContent  = r.data.script;
+    document.getElementById('d-script-input').value       = r.data.script;
+    toast('success', 'สร้างสคริปต์ใหม่แล้ว');
+  } else {
+    toast('error', 'ล้มเหลว', r.message);
+  }
+}
+
+function goToTTS() {
+  // Load project into wizard and go to step 4
+  W.projectId = currentProjectId;
+  const script = document.getElementById('d-script-input').value;
+  document.getElementById('script-text').value = script;
+  wizardStep = 3;
+  location.hash = '#upload';
+  setTimeout(() => goToWizardStep(4), 100);
+}
+function goToMerge() {
+  W.projectId = currentProjectId;
+  wizardStep = 4;
+  location.hash = '#upload';
+  setTimeout(() => goToWizardStep(5), 100);
+}
+function goToExport() {
+  W.projectId = currentProjectId;
+  wizardStep = 5;
+  exportResults = {};
+  location.hash = '#upload';
+  setTimeout(() => goToWizardStep(6), 100);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  DELETE PROJECT
+// ═══════════════════════════════════════════════════════════
+function confirmDeleteProject() {
+  showModal(
+    'ลบโปรเจกต์',
+    'คุณแน่ใจหรือไม่? ไฟล์ทั้งหมดจะถูกลบถาวร',
+    async () => {
+      const r = await apiPost('projects.php?action=delete', { project_id: currentProjectId });
+      if (r.success) {
+        toast('success', 'ลบเรียบร้อย');
+        location.hash = '#dashboard';
+      } else {
+        toast('error', 'ลบล้มเหลว', r.message);
+      }
+    }
+  );
+}
+
+// ═══════════════════════════════════════════════════════════
+//  MODAL
+// ═══════════════════════════════════════════════════════════
+let modalCallback = null;
+function showModal(title, msg, onConfirm) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-msg').textContent   = msg;
+  document.getElementById('modal-confirm').classList.remove('hidden');
+  modalCallback = onConfirm;
+}
+document.getElementById('modal-confirm-btn').addEventListener('click', () => {
+  closeModal();
+  if (modalCallback) modalCallback();
+});
+function closeModal() {
+  document.getElementById('modal-confirm').classList.add('hidden');
+  modalCallback = null;
+}
+document.getElementById('modal-confirm').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal-confirm')) closeModal();
+});
+
+// ═══════════════════════════════════════════════════════════
+//  TOAST
+// ═══════════════════════════════════════════════════════════
+const TOAST_ICONS = { success:'✅', error:'❌', warn:'⚠️', info:'ℹ️' };
+function toast(type, title, msg = '', duration = 4000) {
+  const wrap = document.getElementById('toast-wrap');
+  const el   = document.createElement('div');
+  el.className = `toast toast-${type}`;
+  el.innerHTML = `
+    <div class="toast-icon">${TOAST_ICONS[type] || 'ℹ️'}</div>
+    <div class="toast-body">
+      <div class="toast-title">${esc(title)}</div>
+      ${msg ? `<div class="toast-msg">${esc(msg)}</div>` : ''}
+    </div>
+  `;
+  wrap.appendChild(el);
+  setTimeout(() => {
+    el.classList.add('out');
+    setTimeout(() => el.remove(), 300);
+  }, duration);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════════════════════════════
+function esc(s) {
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+
+function fmtDur(sec) {
+  if (!sec) return '0:00';
+  const s = Math.floor(sec);
+  const m = Math.floor(s / 60);
+  return m + ':' + String(s % 60).padStart(2,'0');
+}
+
+function fmtBytes(b) {
+  if (!b) return '0 B';
+  const units = ['B','KB','MB','GB'];
+  let i = 0;
+  while (b >= 1024 && i < units.length - 1) { b /= 1024; i++; }
+  return b.toFixed(1) + ' ' + units[i];
+}
+
+function fmtDate(d) {
+  if (!d) return '';
+  const dt = new Date(d);
+  return dt.toLocaleDateString('th-TH', { year:'numeric', month:'short', day:'numeric' });
+}
+
+function statusLabel(s) {
+  const map = {
+    uploaded:    'อัปโหลดแล้ว',
+    analyzed:    'วิเคราะห์แล้ว',
+    voice_ready: 'เลือกเสียงแล้ว',
+    tts_done:    'สร้างเสียงแล้ว',
+    merged:      'ผสานแล้ว',
+    exported:    'Export แล้ว',
+    failed:      'ล้มเหลว',
+  };
+  return map[s] || s;
+}
+</script>
+</body>
+</html>

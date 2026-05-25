@@ -1,0 +1,45 @@
+Options -Indexes
+
+# ── URL Rewriting (remove index.php from CI3) ─────────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /ai-voice/
+
+    # Allow direct access to real files (css, js, images, storage files)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Route everything else through CI3 front controller
+    RewriteRule ^(.*)$ index.php/$1 [L,QSA]
+</IfModule>
+
+# ── PHP Upload / Execution Limits ────────────────────────────
+php_value upload_max_filesize 2048M
+php_value post_max_size 2048M
+php_value max_execution_time 600
+php_value max_input_time 600
+php_value memory_limit 512M
+
+# ── Security: block direct access to sensitive files ──────────
+<FilesMatch "\.(py|sh|bash)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# ── CORS headers for API ──────────────────────────────────────
+<IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "http://localhost"
+    Header set Access-Control-Allow-Credentials "true"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+# ── Static asset caching ──────────────────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css               "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/jpeg             "access plus 1 year"
+    ExpiresByType image/png              "access plus 1 year"
+    ExpiresByType video/mp4              "access plus 1 week"
+</IfModule>
