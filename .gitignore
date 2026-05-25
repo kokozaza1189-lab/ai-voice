@@ -59,5 +59,3 @@ desktop.ini
 # Sensitive config (copy from .example files)
 application/config/database.php
 
-# Windows installer artifacts
-install.ps1
